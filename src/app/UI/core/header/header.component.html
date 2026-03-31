@@ -1,0 +1,19 @@
+<header class="header">
+    <nav class="navbar">
+        <div class="logo"><a routerLink="">Logo</a></div>
+        <div class="menu">
+            <a routerLink="clientes">Cliente</a>
+            <a routerLink="productos">Producto</a>
+            <a routerLink="recepciones">Recepciones</a>
+            <a routerLink="recepciones-vista">Recepciones Vista</a>
+            <p class="cargo">{{mostrarCar}} : {{mostrarNombre}}</p>
+            
+            @if(!user){
+                <button (click)="login()">Login</button>
+            }@else {
+                <button class="avatar" (click)="logout()"><img [src]="user.photoURL" alt=""></button>
+            }
+            
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,11 @@
+.client-container{
+    width: 100%;
+    padding: 10px;
+    background-color: lightgray;
+    border: 2px solid black;
+    border-radius: 8px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+}

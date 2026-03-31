@@ -1,0 +1,25 @@
+<div mat-dialog-title>
+<h2>{{ isEdit? 'Actualizar Producto': 'Agregar Producto' }}</h2>
+</div>
+<div mat-dialog-content>
+
+    <form [formGroup]="productForm" class="product-form">
+        <div>
+            <label for="" class="form-group">Marca: </label>
+            <input type="text" formControlName="marca">
+        </div>
+        <div>
+            <label for="" class="form-group">Modelo: </label>
+            <input type="text" formControlName="modelo">
+        </div>
+    </form>
+</div>
+<div mat-dialog-actions>
+
+    <!--<button (click)="addProduct()" matDialogClose=""  [disabled]="productForm.invalid">Agregar Producto</button>-->
+    @if(isEdit){
+        <button (click)="updateProduct()" matDialogClose="" [disabled]="productForm.invalid">Actualizar Producto</button>
+    } @else {
+        <button (click)="addProduct()" matDialogClose="" [disabled]="productForm.invalid">Agregar Producto</button>
+    }
+</div>

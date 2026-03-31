@@ -1,0 +1,34 @@
+<app-trabajos></app-trabajos>
+<button (click)="buscarCliente()">Buscar Cliente</button>
+
+@if(cliente()){
+    <app-cliente-datos [cliente]="cliente()" ></app-cliente-datos>
+}
+
+<button (click)="buscarProducto()">Buscar Producto</button>
+
+@if(producto()){
+    <app-producto-datos [producto]="producto()"></app-producto-datos>
+}
+
+<div>
+    <form [formGroup]="recepcionForm">
+        <div>
+            <label for="">Imei</label>
+        <input type="text" formControlName="imei">
+        </div>
+       <div>
+            <label for="">Falla</label>
+            <input type="text" formControlName="falla">
+        </div>
+        <div>
+            <label for="">Tecnico Asignado</label>
+            <input type="text" formControlName="tecnicoAsignado">
+        </div>
+        <div>
+            <label for="">Observacion</label>
+            <input type="text" formControlName="observaciones">
+        </div>
+    </form>
+    <button (click)="addRecepcion()">Enviar</button>
+</div>
