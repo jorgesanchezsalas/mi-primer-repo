@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap">
+  </head>
+  <body>
+    <div class="stats-grid">
+      <div class="card" (click)="getAllPendiente()">
+        <span class="material-symbols-outlined card-bg-icon" style="color:#ea580c"
+          >hourglass_empty</span
+        >
+        <span class="badge-stat badge-pending">Pendientes</span>
+        <div class="stat-value">
+          <span class="stat-number">{{pendientes}}</span>
+          <span class="stat-trend">Hoy</span>
+        </div>
+        <p class="stat-label">Órdenes en espera</p>
+      </div>
+      <div class="card" (click)="getAllReparacion()">
+        <span class="material-symbols-outlined card-bg-icon" style="color: #006b27;">check_circle</span>
+        <span class="badge-stat badge-repaired">Reparacion</span>
+        <div class="stat-value">
+          <span class="stat-number">{{reparacion}}</span>
+          <span class="stat-trend">El día de hoy</span>
+        </div>
+        <p class="stat-label">Listos para entrega al cliente</p>
+      </div>
+      <div class="card" (click)="getAllReparado()">
+        <span class="material-symbols-outlined card-bg-icon" style="color: #006b27;">check_circle</span>
+        <span class="badge-stat badge-repaired">Reparados</span>
+        <div class="stat-value">
+          <span class="stat-number">{{reparados}}</span>
+          <span class="stat-trend">El día de hoy</span>
+        </div>
+        <p class="stat-label">Listos para entrega al cliente</p>
+      </div>
+      <div class="card" (click)="getAllNoReparado()">
+        <span class="material-symbols-outlined card-bg-icon" style="color: #ba1a1a">cancel</span>
+        <span class="badge-stat badge-error">No Reparados</span>
+        <div class="stat-value">
+          <span class="stat-number">{{noReparados}}</span>
+          <span class="stat-trend">Sin solución</span>
+        </div>
+        <p class="stat-label">Equipos No Rearados</p>
+      </div>
+    </div>
+  </body>
+</html>
+<!--<div class="container">
+    <button class="box1" (click)="getAllPendiente()"><p>{{pendientes}}</p></button>
+    <button class="box2" (click)="getAllNoReparado()"><p>{{noReparados}}</p></button>
+    <button class="box3" (click)="getAllReparado()"><p>{{reparados}}</p></button>
+</div>-->

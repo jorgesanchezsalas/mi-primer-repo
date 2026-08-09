@@ -4,8 +4,10 @@ import { ProductModel } from "./product.model"
 export enum ESTADOS{
     PENDIENTE = 'pendiente',
     NO_REPARADO = 'no reparado',
+    NO_REPARADO_EMPLEADO = 'no reparado empleado',
     REPARADO = 'reparado',
-    ENTREGADO = 'entregado'
+    ENTREGADO = 'entregado',
+    REPARACION = 'reparacion'
 }
 
 export interface RecepcionModel {
@@ -14,7 +16,12 @@ export interface RecepcionModel {
     celular: ProductModel|null
     imei: string
     falla: string
+    observaciones: string
     tecnicoAsignado: string
-    observaciones: string,
     estado: string
+    estadoRepuesto: string
+    repuesto: string
+    costoRepuesto: number
+    manoObra: number
+    precio: number
 }

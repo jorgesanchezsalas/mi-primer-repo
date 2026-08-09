@@ -1,0 +1,4 @@
+<form [formGroup]="searchFormProduct" (ngSubmit)="getProducto()">
+    <input type="text" formControlName="producto">
+    <button type="submit" [disabled]="searchFormProduct.invalid">Buscar modelo</button>
+</form> 

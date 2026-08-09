@@ -4,8 +4,7 @@
       <tr>
         <th>#</th>
         <th>Nombre del Cliente</th>
-        <th>Apellido Paterno</th>
-        <th>Apellido Materno</th>
+        <th>Nro. Celular</th>
         <th>Acciones</th>
         </tr>
     </thead>
@@ -13,9 +12,8 @@
       @for (item of clientes; track $index) {
         <tr>
           <td>{{ $index + 1 }}</td>
-          <td>{{ item.nombre }}</td>
-          <td>{{ item.apellidoPaterno }}</td>
-          <td>{{ item.apellidoMaterno }}</td>
+          <td>{{ item.nombre }} {{ item.apellidos }}</td>
+          <td>{{ item.celular }}</td>
           <td>
             <button (click)="updateClient(item)">Editar</button>
             <button (click)="deleteClient(item)">Eliminar</button>

@@ -13,19 +13,27 @@ export class ClientUseCase{
         private _repository: ClientRepository
     ){}
 
-    getAll(): Observable<ClientModel[]>{
-        return this._repository.getAll()
+    getAll(taller:string): Observable<ClientModel[]>{
+        return this._repository.getAll(taller)
     }
 
-    addClient(client:ClientModel): Promise<any>{
-        return this._repository.addClient(client)
+    getAllClientsByMonth(taller:string,starMonth:number,endMonth:number): Observable<ClientModel[]>{
+        return this._repository.getAllClientsByMonth(taller,starMonth,endMonth)
     }
 
-    updateClient(carnet:string, client:ClientModel): Promise<any>{
-        return this._repository.updateClient(carnet,client)
+    addClient(taller:string,client:ClientModel): Promise<any>{
+        return this._repository.addClient(taller,client)
     }
 
-    deleteClient(carnet:string): Promise<any>{
-        return this._repository.deleteClient(carnet)
+    updateClient(taller:string,carnet:string, client:ClientModel): Promise<any>{
+        return this._repository.updateClient(taller,carnet,client)
+    }
+
+    deleteClient(taller:string,carnet:string): Promise<any>{
+        return this._repository.deleteClient(taller,carnet)
+    }
+
+    searchClientByCi(taller:string,carnet:string): Observable<ClientModel|null>{
+        return this._repository.searchClientByCi(taller,carnet)
     }
 } 

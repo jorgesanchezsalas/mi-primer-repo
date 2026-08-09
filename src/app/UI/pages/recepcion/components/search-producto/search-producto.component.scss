@@ -1,0 +1,115 @@
+/*form {
+  display: flex;
+  gap: 10px; 
+  max-width: 500px; 
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 8px;
+  //box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+form {
+  display: flex;
+  gap: 10px; 
+  max-width: 500px; 
+  margin: 20px 0;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  //box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+  */
+  form {
+  display: flex;
+  flex-direction: row; /* Uno al lado del otro en PC/Tablet */
+  align-items: center;
+  gap: 10px;           /* Espacio entre el input y el botón */
+  width: 100%;
+  max-width: 600px;    /* Limita el ancho máximo para que no se estire infinito en PC */
+  margin: 20px 0;      /* Margen exterior vertical */
+  box-sizing: border-box;
+}
+
+/* --- Estilos para el Input de Texto --- */
+form input[type="text"] {
+  flex: 1;             /* Hace que el input ocupe todo el espacio disponible */
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  background-color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Efecto Focus al escribir en el input */
+form input[type="text"]:focus {
+  border-color: #3f51b5;
+  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.15);/*
+  
+  border-color: #3b82f6; Azul moderno 
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);*/
+}
+
+  
+/* --- Estilos para el Botón de Buscar --- */
+form button[type="submit"] {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #3b82f6;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap; /* Evita que el texto del botón se parta en dos líneas */
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  box-sizing: border-box;
+}
+
+/* Efecto Hover (pasar el mouse por encima) */
+form button[type="submit"]:hover:not([disabled]) {
+  background-color: #1d4ed8;
+}
+
+/* --- ESTADO DESACTIVADO (Angular [disabled]) --- */
+form button[type="submit"]:disabled {
+  background-color: #9ca3af; /* Gris claro */
+  color: #d1d5db;
+  cursor: not-allowed;       /* Cursor de bloqueo */
+  opacity: 0.7;
+}
+
+/* --- RESPONSIVO: Celulares (Pantallas menores a 576px) --- */
+@media (max-width: 576px) {
+  form {
+    flex-direction: column;  /* El botón baja automáticamente */
+    align-items: stretch;    /* Estira ambos elementos al 100% del ancho */
+    gap: 12px;
+  }
+
+  form input[type="text"],
+  form button[type="submit"] {
+    width: 100%;             /* Ocupan todo el ancho del celular */
+  }
+}

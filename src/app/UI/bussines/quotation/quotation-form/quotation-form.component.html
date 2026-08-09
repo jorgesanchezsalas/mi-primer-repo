@@ -1,0 +1,32 @@
+
+<div mat-dialog-title>
+<h2>Agregar Cotización</h2>
+</div>
+<div mat-dialog-content >
+    <app-search-cliente></app-search-cliente>
+    <app-search-producto></app-search-producto>
+    <form [formGroup]="cotizacionForm" class="client-form">
+        <div class="form-group">
+            <label for="">Falla</label>
+            <input type="text" formControlName="falla">
+        </div>
+        <div class="form-group">
+            <label for="">Repuesto</label>
+            <input type="text" formControlName="repuesto">
+        </div>
+
+        <div class="form-group">
+            <label for="">Costo Repuesto</label>
+            <input type="number" formControlName="costoRepuesto">
+        </div>
+        <div class="form-group">
+            <label for="">Mano de Obra</label>
+            <input type="number" formControlName="manoObra">
+        </div>
+    </form>
+    
+<div mat-dialog-actions>
+
+    <button (click)="addCotizacion()" matDialogClose=""  [disabled]="cotizacionForm.invalid">Cotizar</button>
+    
+</div>

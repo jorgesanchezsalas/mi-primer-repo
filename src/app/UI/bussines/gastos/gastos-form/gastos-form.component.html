@@ -1,0 +1,31 @@
+<div mat-dialog-title>
+<h2>{{ isEdit? 'Actualizar Cliente': 'Agregar Gastos' }}</h2>
+</div>
+<div mat-dialog-content>
+
+    <p>Usuario: {{usuarioAuth()?.nombre}}</p>
+
+    <form [formGroup]="gastoForm" class="client-form">
+        <div class="form-group">
+            <label for="">Detalle: </label>
+            @if(isEdit){
+                <input type="text" readonly formControlName="detalle">
+            }@else{
+                <input type="text" formControlName="detalle">
+            }
+        </div>
+        <div class="form-group">
+            <label for="">Monto: </label>
+            <input type="text" formControlName="monto">
+        </div>
+        <div class="form-group">
+            <label for="">Observación: </label>
+            <input type="text" formControlName="observacion">
+        </div>
+    </form>
+</div>
+<div mat-dialog-actions>
+
+    <button (click)="addGastos()" matDialogClose=""  [disabled]="gastoForm.invalid">Agregar Gasto</button>
+    
+</div>

@@ -1,0 +1,36 @@
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Fecha</th>
+        <th>Detalle</th>
+        <th>Costo</th>
+        <th>Observaciones</th>
+        <th>Nombre</th>
+        </tr>
+    </thead>
+    <tbody>
+      @for (item of gastos; track $index) {
+        <tr>
+          <td>{{ $index + 1 }}</td>
+          <td>{{ item.fecha | date: 'short' }}</td>
+          <td>{{ item.detalle }}</td>
+          <td>{{ item.monto }}</td>
+          <td>{{ item.obserservacion }}</td>
+          <td>{{ item.usuario.nombre }}</td>
+          <!--
+          <td>
+            <button (click)="updateClient(item)">Editar</button>
+            <button (click)="deleteClient(item)">Eliminar</button>
+          </td>
+          -->
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="2">No hay clientes registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap">
+</head>
+<body>
+    <div class="main-wrapper">
+        <main class="content-area">
+            <div class="page-header">
+                <div class="title-row">
+                    <div class="page-title">
+                        <h1>Gestión de caja</h1>
+                        <p>Caja y control de entrega de dispositivos moviles</p>
+                    </div>
+                </div>
+                
+            </div>
+            <!--Stats Grid-->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #0058bc">build_circle</span>
+                        Reparados
+                    </div>
+                    <div class="stat-value">{{ conteoEquipos().reparados }}</div>
+                    <div class="stat-trend trend-up">Del día</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #4c4aca">cancel</span>
+                        No Reparados
+                    </div>
+                    <div class="stat-value"> {{ conteoEquipos().noReparados }} </div>
+                    <div class="stat-trend trend-neutral">Tasa de éxito</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #0058bc">payments</span>
+                        Monto del Día
+                    </div>
+                    <div class="stat-value"> {{ conteoEquipos().ganaciaDia }} </div>
+                    <div class="stat-trend trend-neutral">Ingresos Hoy</div>
+                </div>
+            </div>
+            
+            <app-caja-table [signalContadores]="conteoEquipos"></app-caja-table>
+        </main>
+    </div>
+</body>
+</html>

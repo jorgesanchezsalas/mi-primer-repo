@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap">
+</head>
+<body>
+    <div class="main-wrapper">
+        <main class="content-area">
+            <div class="page-header">
+                <div class="title-row">
+                    <div class="page-title">
+                        <h1>Gestión de Cotizaciones</h1>
+                        <p>Consulta y administración de tus cotizaciones y su historial</p>
+                    </div>
+                    <button class="btn-primary" (click)="cotizar()">
+                        <span class="material-symbols-outlined">add</span>
+                        Nueva Cotización
+                    </button>
+                </div>
+                
+            </div>
+            <!--Stats Grid-->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #0058bc">description</span>
+                        TOTAL Cotizaciones
+                    </div>
+                    <div class="stat-value">{{quotationDay}}</div>
+                    <div class="stat-trend trend-up">Del día</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #4c4aca">check_circle</span>
+                        Aprobadas
+                    </div>
+                    <div class="stat-value">{{quotationTrue}}</div>
+                    <div class="stat-trend trend-neutral">Tasa de éxito</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #0058bc">history_edu</span>
+                        Pendientes
+                    </div>
+                    <div class="stat-value">{{quotationFalse}}</div>
+                    <div class="stat-trend trend-neutral">Por Confirmar</div>
+                </div>
+            </div>
+            
+            <app-quotation-table></app-quotation-table>
+        </main>
+    </div>
+</body>
+</html>
+<!--
+<button (click)="cotizar()" matButton class="btn-add">Realizar Cotización</button>
+<app-quotation-table></app-quotation-table>
+-->

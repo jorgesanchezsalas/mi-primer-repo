@@ -4,22 +4,23 @@
 <div mat-dialog-content>
 
     <form [formGroup]="productForm" class="product-form">
-        <div>
-            <label for="" class="form-group">Marca: </label>
+        <div class="form-group">
+            <label for="" >Marca: </label>
             <input type="text" formControlName="marca">
         </div>
-        <div>
-            <label for="" class="form-group">Modelo: </label>
+        <div class="form-group">
+            <label for="" >Modelo: </label>
             <input type="text" formControlName="modelo">
+            <!--
+            @if(isEdit){
+                <input type="text" readonly formControlName="modelo">
+            } @else {
+                <input type="text" formControlName="modelo">
+            }
+                -->
         </div>
     </form>
 </div>
 <div mat-dialog-actions>
-
-    <!--<button (click)="addProduct()" matDialogClose=""  [disabled]="productForm.invalid">Agregar Producto</button>-->
-    @if(isEdit){
-        <button (click)="updateProduct()" matDialogClose="" [disabled]="productForm.invalid">Actualizar Producto</button>
-    } @else {
-        <button (click)="addProduct()" matDialogClose="" [disabled]="productForm.invalid">Agregar Producto</button>
-    }
+    <button (click)="addProduct()" matDialogClose="" [disabled]="productForm.invalid">Agregar Producto</button>
 </div>

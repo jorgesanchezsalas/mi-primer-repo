@@ -7,7 +7,7 @@ import { ClientModel } from '../../../domain/models/client.model';
   providedIn: 'root',
 })
 export class ClientService {
-  formEdit: boolean = false
+  editable: boolean = false
   clientForm!: FormGroup
   clientes: ClientModel[]=[]
 
@@ -21,8 +21,10 @@ export class ClientService {
     this.clientForm = this._formBuilder.group({
       carnet: ['',[Validators.required]],
       nombre: ['',[Validators.required]],
-      apellidoPaterno: ['',[Validators.required]],
-      apellidoMaterno: ['',[Validators.required]]
+      apellidos: ['',[Validators.required]],
+      celular: ['',[Validators.required]],
+      //apellidoPaterno: ['',[Validators.required]],
+      //apellidoMaterno: ['',[Validators.required]]
     })
   }
 

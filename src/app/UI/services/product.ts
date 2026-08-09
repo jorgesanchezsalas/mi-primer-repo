@@ -7,6 +7,7 @@ import { Observable, of } from 'rxjs';
   providedIn: 'root',
 })
 export class ProductService {
+  editable: boolean = false
   productForm!: FormGroup
   productos: ProductModel[]=[]
 
@@ -23,11 +24,15 @@ export class ProductService {
     })
   }
 
+  editForm(product:ProductModel){
+    this.productForm.patchValue(product)
+  }
+
   getAll(): Observable<ProductModel[]>{
       return of(this.productos)
-    }
+  }
   
-    addItem(data: ProductModel):void{
-      this.productos.push(data)
-    }
+  addItem(data: ProductModel):void{
+    this.productos.push(data)
+  }
 }

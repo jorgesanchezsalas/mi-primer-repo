@@ -1,6 +1,4 @@
 import { Component, inject, ViewChild } from '@angular/core';
-import { CalculadoraService } from '../../services/calculadora-service';
-
 import { ClientService } from '../../services/client';
 import { ClientUseCase } from '../../../../domain/usecases/client-use-case';
 import { ClientForm } from "../../../componentes/formularios/client-form/client-form";
@@ -10,6 +8,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { ProductTable } from '../../../componentes/tables/product-table/product-table';
 import { ProductForm } from '../../../componentes/formularios/product-form/product-form';
+import { ProductService } from '../../services/product';
 
 @Component({
   selector: 'app-producto',
@@ -24,6 +23,13 @@ import { ProductForm } from '../../../componentes/formularios/product-form/produ
 export class Producto {
 
   private _dialog = inject(MatDialog)
+  private _productService = inject(ProductService)
+
+  addItem(){
+    this._productService.editable = false
+    this._dialog.open(ProductForm)
+  }
+  /*
  @ViewChild(ProductTable) private _producTable?: ProductTable
 
   addItem(){
@@ -31,6 +37,7 @@ export class Producto {
     dialogRef.afterClosed().subscribe(() => {
       this._producTable?.getAll()
     })
+    
   }
-
+*/
 }

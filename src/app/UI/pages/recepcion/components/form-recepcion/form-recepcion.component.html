@@ -1,0 +1,36 @@
+<!--
+<p>{{cliente?.nombre}}</p>
+<p>{{producto?.modelo}}</p>
+<p>Cliente Normal {{clienteNormal?.nombre}}</p>
+@if(clientSignal){
+    <p>Signal {{clientSignal.nombre}}</p>
+}
+    -->
+<div>
+    <form [formGroup]="recepcionForm">
+        <div>
+            <label for="">Imei</label>
+        <input type="text" formControlName="imei">
+        </div>
+        <!--
+       <div>
+            <label for="">Falla</label>
+            <input type="text" formControlName="falla">
+        </div>
+        <div>
+            <label for="">Tecnico Asignado</label>
+            <input type="text" formControlName="tecnicoAsignado">
+        </div>-->
+        <div>
+            <label for="">Observacion</label>
+            <input type="text" formControlName="observaciones">
+        </div>
+        <!--
+        <div>
+            <label for="">Precio</label>
+            <input type="text" formControlName="precio">
+        </div>
+        -->
+    </form>
+    <button (click)="addRecepcion()">Enviar</button>
+</div>

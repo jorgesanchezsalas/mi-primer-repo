@@ -1,9 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap">
+</head>
+<body>
+    <div class="main-wrapper">
+        <main class="content-area">
+            <div class="page-header">
+                <div class="title-row">
+                    <div class="page-title">
+                        <h1>Gestión de Modelo de Celulares</h1>
+                        <p>Consulta y administración de marcas y modelos</p>
+                    </div>
+                    <button class="btn-primary" (click)="addItem()">
+                        <span class="material-symbols-outlined">add_circle</span>
+                        Añadir Nuevo Modelo
+                    </button>
+                </div>
+                
+            </div>
+            <app-product-table></app-product-table>
+        </main>
+    </div>
+</body>
+</html>
 
-
+<!--
 <button (click)="addItem()" matButton class="btn-add">Adicionar Producto
 </button>
+-->
 
-<app-product-table></app-product-table>
+
 
 
 

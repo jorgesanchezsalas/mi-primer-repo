@@ -1,6 +1,10 @@
 export interface ClientModel{
     carnet: string,
     nombre: string,
-    apellidoPaterno: string,
-    apellidoMaterno: string
+    apellidos: string,
+    celular: string,
+    fechaRegistro: number
+    //apellidoPaterno: string,
+    //apellidoMaterno: string
+    //taller: string
 }

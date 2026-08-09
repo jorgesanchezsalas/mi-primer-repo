@@ -1,19 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap">
+</head>
+<body>
+    <header class="mobile-header">
+        <button class="menu-btn" (click)="toggleMenu()">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="mobile-user-actions">
+            <span class="material-symbols-outlined profile-icon">account_circle</span>
+            <span class="material-symbols-outlined logout-icon">logout</span>
+        </div>
+    </header>
+    <aside class="sidebar" id="sidebar" [class.open]="isMenuOpen">
+    <div class="sidebar-header">
+        <a class="brand-name" href="#">TuCell</a>
+        <p class="brand-subtitle">Repair Shop Pro</p>
+    </div>
+    <nav class="sidebar-nav">
+        @if(usuarioComputed()){
+            @if (usuarioComputed()!.cargo === 'Secretaria' || usuarioComputed()!.cargo === 'Admin') {
+                <a routerLink="clientes" routerLinkActive="active" (click)="closeMenu()" class="nav-link">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="nav-text">Clientes</span>
+                </a>
+                <a routerLink="productos" routerLinkActive="active" (click)="closeMenu()" class="nav-link">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="nav-text">Porductos</span>
+                </a>
+                <a routerLink="caja" routerLinkActive="active" (click)="closeMenu()" class="nav-link">
+                    <span class="material-symbols-outlined">payments</span>
+                    <span class="nav-text">Caja</span>
+                </a>
+            }<!--
+            @if (usuarioComputed()!.cargo === 'Admin') {
+                <a routerLink="tecnicos" routerLinkActive="active" (click)="closeMenu()" class="nav-link">
+                    <span class="material-symbols-outlined">construction</span>
+                    <span class="nav-text">Tecnicos</span>
+                </a>
+            }-->
+            @if (usuarioComputed()!.cargo === 'Secretaria' || usuarioComputed()!.cargo === 'Admin') {
+                <a routerLink="cotizaciones" routerLinkActive="active" (click)="closeMenu()" class="nav-link">
+                    <span class="material-symbols-outlined">request_quote</span>
+                    <span class="nav-text">Cotización</span>
+                </a>
+            }
+            @if (usuarioComputed()!.cargo === 'Tecnico' || usuarioComputed()!.cargo === 'Admin') {
+
+                <a routerLink="trabajos" routerLinkActive="active" (click)="closeMenu()" class="nav-link">
+                    <span class="material-symbols-outlined">engineering</span>
+                    <span class="nav-text">Trabajos</span>
+                </a>
+            }
+            @if (usuarioComputed()!.cargo === 'Admin') {
+                <a routerLink="admin" routerLinkActive="active" (click)="closeMenu()" class="nav-link">
+                    <span class="material-symbols-outlined">pending_actions</span>
+                    <span class="nav-text">Admin</span>
+                </a>
+            }
+            <!--
+            <div>                
+                <button class="avatar" (click)="logOut()">Salir</button>
+            </div> -->
+        } @else {
+            <!--
+            <div class="menu">
+                <button (click)="login()">Login con Google</button>
+            </div> -->
+        }
+    </nav>
+    <div class="sidebar-footer">
+        <a href="#" class="nav-link">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="nav-text">Ajustes</span>
+        </a>
+        @if(usuarioComputed()){
+            <a (click)="logOut()" class="nav-link">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="nav-text">Cerrar Sesión</span>
+            </a>
+        } @else {
+            <a (click)="login()" class="nav-link">
+                <span class="material-symbols-outlined">login</span>
+                <span class="nav-text">Iniciar Sesión</span>
+            </a>
+        }
+    </div>
+</aside>
+@if (isMenuOpen) {
+    <div class="sidebar-overlay" (click)="toggleMenu()"></div>
+}
+</body>
+</html>
+
+<!--<header class="header">
+    <nav class="navbar">
+        <div class="logo">
+            <a routerLink="">Logo</a>
+            <p>{{usuarioComputed()?.nombre}}</p>
+        </div>
+        <button class="hamburger" (click)="toggleMenu()">
+            {{ isMenuOpen ? '✕' : '☰' }}
+        </button>
+        @if(usuarioComputed()){
+            <div class="menu" [class.show]="isMenuOpen">
+                @if (usuarioComputed()!.cargo === 'Secretaria' || usuarioComputed()!.cargo === 'Admin') {
+                <a routerLink="clientes" (click)="closeMenu()" >Cliente</a>
+                <a routerLink="productos" (click)="closeMenu()">Producto</a>
+                <a routerLink="gastos" (click)="closeMenu()">Gastos</a>
+            }
+            @if (usuarioComputed()!.cargo === 'Admin') {
+                <a routerLink="tecnicos" routerLinkActive="active" (click)="closeMenu()">Tecnico</a>
+            }
+            @if (usuarioComputed()!.cargo === 'Secretaria' || usuarioComputed()!.cargo === 'Admin') {
+                <a routerLink="cotizaciones" routerLinkActive="active" (click)="closeMenu()">Cotización</a>
+            }
+            @if (usuarioComputed()!.cargo === 'Tecnico' || usuarioComputed()!.cargo === 'Admin') {
+
+                <a routerLink="trabajos" routerLinkActive="active" (click)="closeMenu()">Trabajos</a>
+            }
+            @if (usuarioComputed()!.cargo === 'Admin') {
+                <a routerLink="admin" routerLinkActive="active" (click)="closeMenu()">Admin</a>
+            }
+            </div>
+            <div>
+                @if(usuarioComputed()){
+                    <p>{{usuarioComputed()!.taller}}</p>
+                }
+                
+                <button class="avatar" (click)="logOut()">
+                    salir
+                </button>
+            </div>
+        } @else {
+            <div class="menu">
+                <button (click)="login()">Login con Google</button>
+            </div>
+        }
+    </nav>
+</header>
+-->
+<!--
 <header class="header">
     <nav class="navbar">
         <div class="logo"><a routerLink="">Logo</a></div>
+        
+        <button class="hamburger" (click)="toggleMenu()">
+            {{ isMenuOpen ? '✕' : '☰' }}
+        </button>
+        <div class="menu" [class.show]="isMenuOpen">
+            @if ((isSecretaria) || (isAdmin)) {
+                <a routerLink="clientes" (click)="closeMenu()" >Cliente</a>
+                <a routerLink="productos" (click)="closeMenu()">Producto</a>
+            }
+            @if (isAdmin) {
+                <a routerLink="tecnicos" routerLinkActive="active" (click)="closeMenu()">Tecnico</a>
+            }
+            @if ((isSecretaria) || (isAdmin)) {
+                <a routerLink="cotizaciones" routerLinkActive="active" (click)="closeMenu()">Cotización</a>
+            }
+            @if ((isTecnico) || (isAdmin)) {
+
+                <a routerLink="trabajos" routerLinkActive="active" (click)="closeMenu()">Trabajos</a>
+            }
+            <p>{{isAdmin}}</p>
+            @if (isAdmin) {
+                <a routerLink="admin" routerLinkActive="active" (click)="closeMenu()">Admin</a>
+            }
+            </div>
+       
+        <div>
+            @if(!usuario){
+                <button (click)="login()">Login</button>
+            }@else {
+               @if(usuario){
+                    <button class="avatar" (click)="logOut()">
+                    
+                    <img [src]="">
+                </button>
+                }
+            }
+             
+        </div>
+    </nav>
+</header>
+-->
+
+<!--<header class="header">
+    <nav class="navbar">
+        <div class="logo"><a routerLink="">Logo</a></div>
         <div class="menu">
-            <a routerLink="clientes">Cliente</a>
-            <a routerLink="productos">Producto</a>
-            <a routerLink="recepciones">Recepciones</a>
-            <a routerLink="recepciones-vista">Recepciones Vista</a>
-            <p class="cargo">{{mostrarCar}} : {{mostrarNombre}}</p>
-            
+            @if (isSecretaria || isAdmin) {
+                <a routerLink="clientes" routerLinkActive="active"> Cliente</a>
+                <a routerLink="productos" routerLinkActive="active">Producto</a>
+            }
+            @if (isAdmin) {
+                <a routerLink="tecnicos" routerLinkActive="active">Tecnico</a>
+            }
+            @if (isSecretaria || isAdmin) {
+                <a routerLink="cotizaciones" routerLinkActive="active">Cotización</a>
+            }
+            @if (isTecnico || isAdmin) {
+                <a routerLink="trabajos" routerLinkActive="active">Trabajos</a>
+            }
+            @if (isAdmin) {
+                <a routerLink="admin" routerLinkActive="active">Admin</a>
+            }
+        </div>
+        <div>
             @if(!user){
                 <button (click)="login()">Login</button>
             }@else {
                 <button class="avatar" (click)="logout()"><img [src]="user.photoURL" alt=""></button>
             }
-            
         </div>
     </nav>
 </header>
+-->

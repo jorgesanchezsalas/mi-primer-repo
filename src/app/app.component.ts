@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { PruebaService } from './UI/services/prueba.service';
 import { HeaderComponent } from "./UI/core/header/header.component";
+import { AuthService } from './UI/services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -11,10 +11,5 @@ import { HeaderComponent } from "./UI/core/header/header.component";
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'gestion1';
-  private _pruebaService = inject(PruebaService)
-
-  addClient(){
-    this._pruebaService.addClient()
-  }
+ 
 }

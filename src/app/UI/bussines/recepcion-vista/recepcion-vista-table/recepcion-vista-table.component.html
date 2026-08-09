@@ -1,1 +1,42 @@
-<p>recepcion-vista-table works!</p>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>Celular</th>
+        <th>Falla</th>
+        <th>Tecnico Asignado</th>
+        <th>Observaciones</th>
+        <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+      @for (item of dataSource(); track $index) {
+        <tr>
+          <td>{{ item.fecha | date: 'full' }}</td>
+          <td>{{ item.cliente?.nombre}} {{item.cliente?.apellidoPaterno}}</td>
+          <td>{{ item.celular?.marca}} {{item.celular?.modelo}}</td>
+          <td>{{ item.falla }}</td>
+          <td>{{ item.tecnicoAsignado }}</td>
+          <td>{{ item.observaciones }}</td>
+          <td>{{ item.estado }}</td>
+          <td>
+            
+            @if(item.estado == 'pendiente'){
+            <button (click)="reparar(item)">Reparar</button>
+            <button (click)="noReparado(item)">No Reparar</button>
+          } @else if (item.estado == 'reparado') {
+            <button (click)="reparado(item)">Entregar</button>
+          }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="2">No hay recepciones registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

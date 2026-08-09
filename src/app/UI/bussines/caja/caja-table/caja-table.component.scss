@@ -1,0 +1,212 @@
+.table-container {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #c1c6d7;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 900px;
+}
+
+thead {
+  background-color: #f3f3f8;
+}
+
+th {
+  padding: 16px;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #414755;
+  border-bottom: 1px solid #c1c6d7;
+}
+
+td {
+  padding: 16px;
+  font-size: 13px;
+  border-bottom: 1px solid #c1c6d7;
+  color: #1a1c1f;
+}
+
+button {
+  padding: 6px 12px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.filters {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #c1c6d7;
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  width: 50%;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-group label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #414755;
+  text-transform: uppercase;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon span {
+  position: absolute;
+  left: 12px;
+  color: #717786;
+  pointer-events: none;
+}
+
+.input-with-icon input {
+  padding-left: 40px !important;
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 10px 12px;
+  border: 1px solid #c1c6d7;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+  background-color: #ffffff;
+  height: 42px;
+}
+
+.btn-primary {
+  background-color: #0058bc;
+  color: #ffffff;
+  border: none;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  transition: opacity 0.2s;
+  height: 42px;
+}
+
+.btn-secondary {
+  background-color: #f3f3f8;
+  color: #1a1c1f;
+  border: 1px solid #c1c6d7;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  height: 42px;
+}
+
+//Tablet: 768px a 1024px
+@media (max-width: 1024px) {
+  .filters {
+    width: 100%;
+  }
+}
+
+.btn-recep {
+  background-color: #022136;
+  color: white;
+}
+
+.btn-edit {
+  background-color: #f02009;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #f3f3f8;
+  color: #1a1c1f;
+  border: 1px solid #c1c6d7;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  height: 42px;
+}
+
+.tabla-header {
+  display: flex;
+  justify-content: flex-start; /* ◄ CAMBIO: Ahora alinea el buscador a la izquierda */
+  align-items: center;
+  width: 100%;
+  margin-bottom: 12px; /* Espacio libre antes de la tabla */
+  padding: 0 4px; /* Alineación exacta con el borde izquierdo de la tabla */
+  box-sizing: border-box;
+}
+
+/* Controla el ancho del buscador */
+.buscador-wrapper {
+  width: 100%;
+  max-width: 320px; /* Tamaño compacto e ideal para que no se vea gigante */
+}
+
+/* Hace que el mat-form-field llene su contenedor */
+.buscador-input {
+  width: 100%;
+}
+
+/* Bordes redondeados más finos que combinan con tu diseño */
+::v-deep .mat-mdc-form-field {
+  --mdc-outlined-text-field-container-shape: 8px;
+}
+
+/* Ajuste de altura para que se vea más estilizado y no ocupe tanto espacio vertical */
+::v-deep .mat-mdc-text-field-wrapper {
+  height: 48px !important;
+  display: flex;
+  align-items: center;
+}
+
+/* RESPONSIVO: Adaptación para pantallas de celulares */
+@media screen and (max-width: 600px) {
+  .tabla-header {
+    justify-content: center; /* En móviles se centra para que sea más fácil usarlo con el pulgar */
+    padding: 0;
+  }
+
+  .buscador-wrapper {
+    max-width: 100%; /* Toma todo el ancho en celulares */
+  }
+}

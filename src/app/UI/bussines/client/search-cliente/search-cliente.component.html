@@ -1,0 +1,4 @@
+<form [formGroup]="searchForm" (ngSubmit)="getCliente()">
+    <input type="text" formControlName="cliente">
+    <button type="submit" [disabled]="searchForm.invalid">Buscar cliente</button>
+</form>

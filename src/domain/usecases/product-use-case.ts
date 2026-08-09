@@ -14,19 +14,26 @@ export class ProductUseCase{
             private _repository: ProductRepository
         ){}
     
-        getAll(): Observable<ProductModel[]>{
-            return this._repository.getAll()
+        getAll(taller:string): Observable<ProductModel[]>{
+            return this._repository.getAll(taller)
         }
     
-        addProduct(product:ProductModel): void{
-            this._repository.addProduct(product)
+        addProduct(taller:string,product:ProductModel): Promise<any>{
+            return this._repository.addProduct(taller,product)
         }
 
-        updateProduct(modelo:string, product:ProductModel):Promise<any>{
-            return this._repository.updateProduct(modelo,product)
+        updateProduct(taller:string,modelo:string, product:ProductModel):Promise<any>{
+            return this._repository.updateProduct(taller,modelo,product)
         }
 
-        deleteProduct(modelo:string):Promise<any>{
-            return this._repository.deleteProduct(modelo)
+        deleteProduct(taller:string,modelo:string):Promise<any>{
+            return this._repository.deleteProduct(taller,modelo)
+        }
+
+        searchProductByModel(taller:string,modelo:string): Observable<ProductModel|null>{
+            return this._repository.searchProductByModel(taller,modelo) 
+        }
+        searchProductByMarca(taller:string,marca:string): Observable<ProductModel[]>{
+            return this._repository.searchProductByMarca(taller,marca)
         }
 }
