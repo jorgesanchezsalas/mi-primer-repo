@@ -1,0 +1,75 @@
+<div mat-dialog-title class="card-header">
+  <div class="header-info">
+    <div class="header-badge-icon">
+      <span class="material-symbols-outlined">report_problem</span>
+    </div>
+    <div class="header-text">
+      <h2>Equipo sin Reparación</h2>
+      <p>Indica los motivos técnicos por los cuales no se puede reparar el equipo.</p>
+    </div>
+  </div>
+</div>
+<div class="reference-pill-bar" data-purpose="order-summary-pill">
+  <div class="ref-item">
+    <span class="ref-label">Cliente</span>
+    <span class="ref-value" id="refCliente">
+      {{datosRecepcion?.cliente?.nombre}} {{datosRecepcion?.cliente?.apellidos}}
+    </span>
+  </div>
+  <div class="ref-item">
+    <span class="ref-label">Equipo</span>
+    <span class="ref-value" id="refEquipo">
+      {{datosRecepcion?.celular?.marca}} {{datosRecepcion?.celular?.modelo}}
+    </span>
+  </div>
+  <div class="ref-item">
+    <span class="ref-label">Falla Declarada</span>
+    <span class="ref-value" id="refFalla"> {{datosRecepcion?.falla}} </span>
+  </div>
+</div>
+<div mat-dialog-content>
+    <form [formGroup]="reparacionForm">
+    <!-- REPUESTO -->
+    <div class="form-group">
+      <label class="form-label" for="repuesto">
+        Motivo Principal:
+        <span class="required-star">*</span>
+      </label>
+      <div class="textarea-wrapper">
+        <span class="textarea-icon-left material-symbols-outlined">description</span>
+        <textarea
+          formControlName="reparacion"
+          class="form-control-textarea"
+          id="obsInput"
+          placeholder="Ej: Pantalla con rayones leves, tapa trasera despegada, entrega sin cargador ni chip..."
+          required=""
+        ></textarea>
+      </div>
+      <p class="form-hint">
+        Describe detalladamente el diagnóstico técnico o la decisión del cliente para el informe final.
+      </p>
+    </div>
+
+    <div class="notice-card" data-purpose="reception-notice">
+      <span class="material-symbols-outlined">verified_user</span>
+      <div class="notice-text">
+        Al guardar, la orden cambiará automáticamente a estado <strong>"No Reparado"</strong> y quedará disponible en entrega para devolución al cliente con su respectivo informe.
+      </div>
+    </div>
+  </form>
+</div>
+<div mat-dialog-actions class="card-footer">
+  <button (click)="closeForm()" type="submit" class="btn-secondary">
+    Cancelar
+  </button>
+  <button
+    (click)="addReparacion()"
+    mat-dialog-close=""
+    [disabled]="reparacionForm.invalid"
+    class="btn-primary"
+    type="submit"
+  >
+    <span class="material-symbols-outlined">receipt_long</span>
+    No Reparado
+  </button>
+</div>
