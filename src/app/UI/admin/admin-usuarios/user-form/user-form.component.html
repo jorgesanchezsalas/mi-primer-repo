@@ -1,4 +1,4 @@
-<div mat-dialog-title>
+<!--<div mat-dialog-title>
 <h2>{{ isEdit? 'Actualizar Empleado': 'Agregar Empleado' }}</h2>
 </div>
 <div mat-dialog-content>
@@ -33,4 +33,394 @@
 
     <button (click)="addUser()" matDialogClose=""  >Agregar Empleado</button>
     
+</div>
+
+
+-------------
+/*
+.client-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 350px;
+  padding: 10px 0;
+}
+
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #555; 
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #3f51b5;
+  box-shadow: 0 0 5px rgba(63, 81, 181, 0.2);
+}
+  */
+  .client-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Espaciado uniforme entre filas */
+  padding: 8px 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- Grupos de Campos (Label + Input) --- */
+.form-group {
+  display: flex;
+  flex-direction: column; /* Por defecto en móvil: Label arriba, Input abajo */
+  gap: 6px;
+  width: 100%;
+}
+
+/* --- Estilos de las Etiquetas (Labels) --- */
+.form-group label {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* --- Estilos de los Inputs (Estilo Moderno y Limpio) --- */
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #333333;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Efecto al hacer foco en el Input */
+.form-group input:focus {
+  border-color: #3f51b5; /* Azul clásico de Angular Material */
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.15);
+}
+
+/* Estilo para el input de Carnet cuando es Solo Lectura (Edición) */
+.form-group input[readonly] {
+  background-color: #f5f5f5;
+  color: #777777;
+  border-color: #e0e0e0;
+  cursor: not-allowed;
+}
+
+/* --- Botón del Modal --- */
+button[matDialogClose] {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  background-color: #3f51b5;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button[matDialogClose]:hover:not(:disabled) {
+  background-color: #303f9f;
+}
+
+/* Estado Deshabilitado del Botón (Formulario Inválido) */
+button[matDialogClose]:disabled {
+  background-color: #cccccc;
+  color: #888888;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+   RESPONSIVIDAD (Media Queries)
+   ========================================================================== */
+
+/* 📱 TABLETS (Pantallas medianas - desde 600px en adelante) */
+@media (min-width: 600px) {
+  .client-form {
+    /* Convertimos el formulario en una rejilla de 2 columnas */
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); 
+    gap: 20px;
+  }
+  
+  /* Hacemos que el botón en pantallas grandes se alinee a la derecha */
+  [mat-dialog-actions] {
+    justify-content: flex-end;
+    padding-top: 12px;
+  }
+}
+
+/* 💻 PC / LAPTOPS (Pantallas grandes - desde 992px en adelante) */
+@media (min-width: 992px) {
+  .client-form {
+    gap: 24px; /* Un poco más de espacio en pantallas grandes */
+  }
+}
+
+
+
+
+
+
+-->
+<div mat-dialog-title class="card-header">
+  <div class="header-info">
+    <div class="header-badge-icon">
+      <span class="material-symbols-outlined">person_add</span>
+    </div>
+    <div class="header-text">
+      <h2>{{ isEdit ? "Actualizar Usuario" : "Agregar Usuario" }}</h2>
+      <p>
+        Registra los datos de acceso y rol del personal técnico o
+        administrativo.
+      </p>
+    </div>
+  </div>
+</div>
+<div mat-dialog-content class="card-body">
+  <form [formGroup]="userForm" class="client-form">
+    <!-- CARNET / CI -->
+    <div class="form-group">
+      <label class="form-label">
+        Email: <span class="required-star">*</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="material-symbols-outlined input-icon">mail</span>
+
+        @if (isEdit) {
+          <input
+            type="text"
+            id="carnet"
+            name="carnet"
+            class="form-control"
+            placeholder="Ej: usuario@tucell.com"
+            autocomplete="off"
+            readonly
+            formControlName="id"
+          />
+        } @else {
+          <input
+            type="text"
+            id="carnet"
+            name="carnet"
+            class="form-control"
+            placeholder="Ej: usuario@tucell.com"
+            autocomplete="off"
+            formControlName="id"
+          />
+        }
+      </div>
+      @if (userForm.get("id")?.invalid && userForm.get("id")?.touched) {
+        <div class="error-messages">
+          @if (userForm.get("id")?.hasError("required")) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              El correo electrónico es obligatorio.
+            </span>
+          } @else if (
+            userForm.get("id")?.hasError("email") ||
+            userForm.get("id")?.hasError("pattern")
+          ) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              Ingrese un correo electrónico válido (ej: usuario&#64;gmail.com).
+            </span>
+          }
+        </div>
+      } @else {
+        <span class="input-hint"
+          >Ingrese su correo electrónico institucional o personal.</span
+        >
+      }
+    </div>
+
+    <!-- NOMBRE (Con visualización de estado de error) -->
+    <div
+      class="form-group"
+      [class.has-error]="
+        userForm.get('nombre')?.invalid && userForm.get('nombre')?.value
+      "
+    >
+      <label class="form-label" for="nombre">
+        Nombre Completo: <span class="required-star">*</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="material-symbols-outlined input-icon">person</span>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          class="form-control"
+          placeholder="Ej: Justino Carlos Perez Gomez"
+          autocomplete="given-name"
+          required
+          formControlName="nombre"
+        />
+      </div>
+      @if (userForm.get('nombre')?.invalid && userForm.get('nombre')?.touched) {
+        <div class="error-messages">
+          @if (userForm.get('nombre')?.hasError('required')) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              El nombre completo es obligatorio.
+            </span>
+          } @else if (userForm.get('nombre')?.hasError('pattern')) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              Solo se permiten letras y espacios (sin números ni símbolos).
+            </span>
+          } @else if (userForm.get('nombre')?.hasError('minlength')) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              Debe tener al menos 3 caracteres.
+            </span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- APELLIDOS -->
+    <div
+      class="form-group"
+      [class.has-error2]="
+        userForm.get('cargo')?.invalid && userForm.get('cargo')?.value
+      "
+    >
+      <label class="form-label" for="apellidos">
+        Cargo / Rol: <span class="required-star">*</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="material-symbols-outlined input-icon"
+          >manage_accounts</span
+        >
+        <input
+          type="text"
+          id="apellidos"
+          name="apellidos"
+          class="form-control"
+          placeholder="Ej: Administrador, Secretaria, Técnico"
+          autocomplete="family-name"
+          required
+          formControlName="cargo"
+        />
+      </div>
+      @if (userForm.get('cargo')?.invalid && userForm.get('cargo')?.touched) {
+        <div class="error-messages">
+          @if (userForm.get('cargo')?.hasError('required')) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              El cargo o rol es obligatorio.
+            </span>
+          } @else if (userForm.get('cargo')?.hasError('pattern')) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              Solo se permiten letras y espacios.
+            </span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- NRO. CELULAR -->
+    <div class="form-group" [class.has-error]="userForm.get('celular')?.invalid && userForm.get('celular')?.touched">
+      <label class="form-label" for="celular">
+        Nro. Celular: <span class="required-star">*</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="material-symbols-outlined input-icon">phone_android</span>
+        <input
+          type="tel"
+          id="celular"
+          name="celular"
+          class="form-control"
+          placeholder="Ej: 75558882 - 62223330"
+          autocomplete="tel"
+          required
+          formControlName="celular"
+        />
+      </div>
+      @if (userForm.get('celular')?.invalid && userForm.get('celular')?.touched) {
+        <div class="error-messages">
+          @if (userForm.get('celular')?.hasError('required')) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              El número de celular es obligatorio.
+            </span>
+          } @else if (userForm.get('celular')?.hasError('pattern')) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              Ingrese un número válido (8 dígitos, inicie con 6 o 7).
+            </span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group" [class.has-error]="userForm.get('taller')?.invalid && userForm.get('taller')?.touched">
+      <label class="form-label" for="celular">
+        Taller: <span class="required-star">*</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="material-symbols-outlined input-icon"
+          >home_repair_service</span
+        >
+        <input
+          type="tel"
+          id="celular"
+          name="celular"
+          class="form-control"
+          placeholder="Ej: Taller Central"
+          autocomplete="tel"
+          required
+          formControlName="taller"
+        />
+      </div>
+      @if (userForm.get('taller')?.invalid && userForm.get('taller')?.touched) {
+        <div class="error-messages">
+          @if (userForm.get('taller')?.hasError('required')) {
+            <span class="error-text">
+              <span class="material-symbols-outlined error-icon">error</span>
+              El nombre del taller es obligatorio.
+            </span>
+          }
+        </div>
+      }
+    </div>
+  </form>
+</div>
+<div mat-dialog-actions class="card-footer">
+  <button (click)="closeForm()" type="submit" class="btn-secondary">
+    Cancelar
+  </button>
+  <button
+    type="submit"
+    (click)="addUser()"
+    mat-dialog-close=""
+    [disabled]="userForm.invalid"
+    class="btn-primary"
+  >
+    <span class="material-symbols-outlined">check</span>
+    {{ isEdit ? 'Actualizar Usuario' : 'Agregar Usuario' }}
+  </button>
 </div>

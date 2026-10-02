@@ -109,15 +109,7 @@ button {
   font-size: 14px;
 }
 
-button:first-child { 
-  background-color: #022136;
-  color: white;
-}
 
-button:last-child { 
-  background-color: #f02009;
-  color: white;
-}
 /*
 .table-container {
   margin: 20px;
@@ -388,3 +380,26 @@ button:last-child {
         padding: 16px;
     }
 }
+
+.btn-primary {
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: #0369a1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
+    }

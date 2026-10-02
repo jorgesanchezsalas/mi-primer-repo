@@ -1,10 +1,9 @@
-import { Component, inject, model, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
 import { ProductModel } from '../../../../domain/models/product.model';
 import { ProductUseCase } from '../../../../domain/usecases/product-use-case';
 import { MatDialog } from '@angular/material/dialog';
 import { ProductForm } from '../../formularios/product-form/product-form';
 import { filter, Subject, Subscription, take, takeUntil } from 'rxjs';
-import { ReadDocumentService } from '../../../UI/services/read-document.service';
 import { UserModel } from '../../../../domain/models/user.model';
 import { AuthService } from '../../../UI/services/auth.service';
 import { ProductService } from '../../../UI/services/product';
@@ -13,6 +12,9 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { DatosService } from '../../../UI/services/datos.service';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatDivider } from '@angular/material/divider';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-product-table',
@@ -20,10 +22,12 @@ import { DatosService } from '../../../UI/services/datos.service';
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    MatFormFieldModule, 
-    MatInputModule, 
-    MatTableModule
-  ],
+    MatFormFieldModule,
+    MatInputModule,
+    MatTableModule,
+    MatPaginator,
+    MatDivider
+],
   templateUrl: './product-table.html',
   styleUrl: './product-table.scss',
 })
@@ -36,8 +40,7 @@ export class ProductTable implements OnInit, OnDestroy{
   private _authService = inject(AuthService) 
   private _productService = inject(ProductService)
   private _datosService = inject(DatosService)
-  //private _readDocumentService = inject(ReadDocumentService)
-  //userTaller: UserModel|null=null
+  private _snackBar = inject(MatSnackBar)
   userTaller: string = ''
   subscriptionGetAll = Subscription.EMPTY
   subscriptionGetByModel = Subscription.EMPTY
@@ -45,18 +48,20 @@ export class ProductTable implements OnInit, OnDestroy{
   modelo = signal<string>('')
   marca = signal<string>('')
 
-  displayedColumns: string[] = ['Nro','marca', 'modelo','acciones'];
+  displayedColumns: string[] = ['marca', 'modelo','acciones'];
   dataSource = new MatTableDataSource();
   onDestroy$: Subject<boolean>= new Subject()
+
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+
   ngOnInit(): void {
     this._authService.usuario.pipe(
-      filter(usuario => usuario !== null),
+      filter((usuario): usuario is UserModel => !!usuario),
       take(1)).subscribe(usuario => {
         this.userTaller = usuario.taller
         this.getAll()
       })
-    //this.getAll()
-    //this.getAuth()
+    
   }
 
   ngOnDestroy(): void {
@@ -66,32 +71,22 @@ export class ProductTable implements OnInit, OnDestroy{
     this.onDestroy$.next(true)
 
   }
-  /*
-  getAuth(){
-    this._readDocumentService.getUsuarioTaller().subscribe(res=>{
-      this.userTaller = res
-      this.getAll()
-    })
-  }
-    */
 
-  getAll(){
-    /*
-    if(this.userTaller)
-    this.subscriptionGetAll = this._productUseCase.getAll(this.userTaller).subscribe(res=>{
-      this.productos = res;
-    })*/
-
-    this._datosService.productos$.pipe(
-          takeUntil(this.onDestroy$)
-        ).subscribe(res=>{
-          this.dataSource.data = res
-        })
+  ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator;
   }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
+  }
+
+  getAll(){
+    this._datosService.productos$.pipe(
+          takeUntil(this.onDestroy$)
+        ).subscribe(res=>{
+          this.dataSource.data = res
+        })
   }
 
   getAllByMarca(){
@@ -140,7 +135,11 @@ export class ProductTable implements OnInit, OnDestroy{
     if(!confirmado) return
     if(this.userTaller)
     this._productUseCase.deleteProduct(this.userTaller,product.modelo).then(()=>{
-      alert('Producto Eliminado')
+      this._snackBar.open('Producto Eliminado con éxito', 'Cerrar', {
+          duration: 3000, 
+          horizontalPosition: 'center', 
+          verticalPosition: 'top',
+        });
       this.getAll()
     })
   }

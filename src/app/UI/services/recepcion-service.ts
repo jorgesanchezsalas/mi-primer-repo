@@ -1,8 +1,6 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ClientModel } from '../../../domain/models/client.model';
-import { BehaviorSubject } from 'rxjs';
-import { SIGNAL } from '@angular/core/primitives/signals';
 import { ProductModel } from '../../../domain/models/product.model';
 
 @Injectable({
@@ -30,7 +28,6 @@ export class RecepcionService {
 
   setClient(cliente:ClientModel){
     this._client.set(cliente)
-
   }
 
   getClient(){
@@ -45,7 +42,4 @@ export class RecepcionService {
     return this._product
   }
 
-
-
-  
 }

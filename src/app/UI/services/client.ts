@@ -10,6 +10,7 @@ export class ClientService {
   editable: boolean = false
   clientForm!: FormGroup
   clientes: ClientModel[]=[]
+  private namePattern = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ]+(\s[a-zA-ZáéíóúÁÉÍÓÚñÑ]+)*$/
 
   constructor(
     private _formBuilder: FormBuilder
@@ -19,12 +20,10 @@ export class ClientService {
 
   clientFormInit(){
     this.clientForm = this._formBuilder.group({
-      carnet: ['',[Validators.required]],
-      nombre: ['',[Validators.required]],
-      apellidos: ['',[Validators.required]],
-      celular: ['',[Validators.required]],
-      //apellidoPaterno: ['',[Validators.required]],
-      //apellidoMaterno: ['',[Validators.required]]
+      carnet: ['',[Validators.required,Validators.pattern(/^[0-9]+(-[0-9A-Z]+)?$/)]],
+      nombre: ['',[Validators.required,Validators.pattern(this.namePattern)]],
+      apellidos: ['',[Validators.required, Validators.pattern(this.namePattern)]],
+      celular: ['',[Validators.required,Validators.pattern(/^[67][0-9]{7}$/)]],
     })
   }
 

@@ -281,7 +281,7 @@ button {
   justify-content: flex-start; /* ◄ CAMBIO: Ahora alinea el buscador a la izquierda */
   align-items: center;
   width: 100%;
-  margin-bottom: 12px; /* Espacio libre antes de la tabla */
+  //margin-bottom: 12px; /* Espacio libre antes de la tabla */
   padding: 0 4px;      /* Alineación exacta con el borde izquierdo de la tabla */
   box-sizing: border-box;
 }
@@ -321,121 +321,168 @@ button {
   }
 }
 
-
-
-/*Celular: < a 768px*//*
-@media (max-width: 767px) {
-  .table-container {
-    border: none;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  table, thead, tbody, th, td, tr {
-    display: block;
-  }
-
-  thead tr {
-    position: absolute;
-    top: -9999px;
-    left: -9999px;
-  }
-
-  tr {
-    background: #ffffff;
-    border: 1px solid #c1c6d7;
-    border-radius: 8px;
-    margin-bottom: 16px;
-    padding: 8px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  }
-
-  td {
-    border: none;
-    border-bottom: 1px solid #f3f3f8;
-    position: relative;
-    padding-left: 45%;
-    text-align: right;
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-  }
-
-  td:last-child {
-    border-bottom: none;
-  }
-
-  td::before {
-    position: absolute;
-    left: 12px;
-    width: 40%;
-    white-space: nowrap;
-    text-align: left;
-    font-weight: 700;
-    font-size: 11px;
-    text-transform: uppercase;
-    color: #414755;
-  }
-
-  .data-label {
-    align-items: flex-start;
-  }
-  
+/* CONTENEDOR CONTENEDOR PRINCIPAL CON BORDES UNIFICADOS */
+.table-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  overflow: hidden;
+  margin-top: 12px;
 }
 
-/*.table-container {
-  margin: 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  overflow-x: auto; 
-  -webkit-overflow-scrolling: touch;
-  
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-table {
+/* WRAPPER CON SCROLL HORIZONTAL SOLO EN LA TABLA */
+.table-responsive {
   width: 100%;
-  background-color: #fff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  overflow: hidden; 
+  overflow-x: auto;
 }
 
-
-thead {
-  background-color: #2c3e50;
-  color: #ffffff;
-  text-align: left;
+/* TABLA MAT-TABLE */
+table.mat-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background-color: transparent;
 }
 
-th, td {
-  padding: 12px 15px;
-  border-bottom: 1px solid #ddd;
+/* ENCABEZADOS DE COLUMNA */
+th.mat-header-cell {
+  background-color: #f0f9ff !important; /* Azul pastel visible */
+  color: #0369a1 !important;            /* Texto azul oscuro para contraste */
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 16px 20px;
+  border-bottom: 2px solid #bae6fd !important;
 }
 
-tbody tr:nth-child(even) {
-  background-color: #f8f9fa;
-}
-
-
-button {
-  padding: 6px 12px;
-  margin-right: 5px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+/* CELDAS DE CONTENIDO */
+td.mat-cell {
+  padding: 16px 20px;
   font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-button:first-child { 
-  background-color: #022136;
-  color: white;
+
+
+/* BOTONES DE ACCIONES */
+.btn-edit {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 8px;
 }
 
-button:last-child { 
-  background-color: #f02009;
-  color: white;
+.btn-edit:hover {
+  background-color: #0284c7;
+  transform: translateY(-1px);
 }
 
-*/
+.btn-delete {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* PAGINADOR INTEGRADO CON MISMO BORDE Y ESTILO */
+:host ::ng-deep mat-paginator {
+  background-color: #f8fafc !important;
+      border-top: 2px solid #cbd5e1 !important;
+      color: #334155 !important;
+}
+
+:host ::ng-deep th.mat-mdc-header-cell,
+:host ::ng-deep th.mat-header-cell {
+  background-color: #f8fafc !important;
+      color: #334155 !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 16px 20px !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+}
+
+/* ACTIVAR CURSOR Y TRANSICIÓN EN LAS FILAS */
+:host ::ng-deep tr.mat-mdc-row,
+:host ::ng-deep tr.mat-row {
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+/* EFECTO HOVER EN LAS FILAS (APLICADO A LA FILA Y A SUS CELDAS TD) */
+:host ::ng-deep tr.mat-mdc-row:hover,
+:host ::ng-deep tr.mat-row:hover,
+:host ::ng-deep tr.mat-mdc-row:hover td,
+:host ::ng-deep tr.mat-row:hover td {
+  background-color: #f8fafc !important; /* Azul pastel sutil que resalta al pasar el mouse */
+  color: #0f172a !important;
+}
+
+/* RESPONSIVO PARA MÓVILES */
+@media (max-width: 600px) {
+  :host ::ng-deep .mat-mdc-paginator-container,
+  :host ::ng-deep .mat-paginator-container {
+    padding: 8px 12px !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+  }
+
+  :host ::ng-deep .mat-mdc-paginator-page-size-label,
+  :host ::ng-deep .mat-paginator-page-size-label {
+    display: none !important;
+  }
+
+  :host ::ng-deep .mat-mdc-paginator-range-label,
+  :host ::ng-deep .mat-paginator-range-label {
+    margin: 0 4px !important;
+    font-size: 11px !important;
+  }
+}
+
+:host ::ng-deep table.mat-table {
+  width: 100% !important;
+  table-layout: fixed !important; /* Forza a que las columnas se distribuyan proporcionalmente */
+}
+
+/* 2. CENTRAR EL TEXTO Y CONTENIDO DE ENCABEZADOS Y CELDAS */
+:host ::ng-deep th.mat-mdc-header-cell,
+:host ::ng-deep td.mat-mdc-cell {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* 3. CENTRAR LOS BOTONES EN LA COLUMNA DE ACCIONES */
+:host ::ng-deep td.mat-mdc-cell .action-buttons,
+.action-buttons {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px;
+}
+
+/* 4. (OPCIONAL) AJUSTAR ANCHOS PROPORCIONALES SI DESEAS MÁS ESPACIO EN ALGUNAS COLUMNAS */
+:host ::ng-deep .mat-column-carnet { width: 15%; }
+:host ::ng-deep .mat-column-nombre { width: 20%; }
+:host ::ng-deep .mat-column-apellidos { width: 25%; }
+:host ::ng-deep .mat-column-celular { width: 15%; }
+:host ::ng-deep .mat-column-acciones { width: 25%; }

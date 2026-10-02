@@ -32,15 +32,7 @@
                     </div>
                     <div class="stat-value">{{totalCliente}}</div>
                     <div class="stat-trend trend-up">Base de datos total</div>
-                </div><!--
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <span class="material-symbols-outlined" style="color: #4c4aca">bolt</span>
-                        
-                    </div>
-                    <div class="stat-value"></div>
-                    <div class="stat-trend trend-neutral"></div>
-                </div>-->
+                </div>
                 <div class="stat-card">
                     <div class="stat-header">
                         <span class="material-symbols-outlined" style="color: #0058bc">trending_up</span>
@@ -48,94 +40,11 @@
                     </div>
                     <div class="stat-value">+{{clientRegister}}</div>
                     <div class="stat-trend trend-neutral">Nuevos este mes</div>
-                </div><!--
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <span class="material-symbols-outlined" style="color: #006b27">confirmation_number</span>
-                        
-                    </div>
-                    <div class="stat-value"></div>
-                    <div class="stat-trend trend-up"></div>
-                </div>-->
+                </div>
             </div>
+            <!--Tabla-->
             <app-client-table></app-client-table>
         </main>
     </div>
 </body>
 </html>
-<!--
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap">
-</head>
-<body>
-    <div class="main-wrapper">
-        <main class="content-area">
-            <div class="page-header">
-                <div class="page-title">
-                    <h1>Gestión de Clientes</h1>
-                    <p>Comsulta y administración de Clientes</p>
-                </div>
-                <div class="filters">
-                    <div class="filter-group">
-                        <label>Desde</label>
-                        <input type="date" value="2024-05-01">
-                    </div>
-                    <div class="filter-group">
-                        <label>Hasta</label>
-                        <input type="date" value="2024-05-16">
-                    </div>
-                    <button class="btn-primary">
-                        <span class="material-symbols-outlined">filter_list</span>
-                        Filtrar
-                    </button>
-                </div>
-            </div>
-            
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <span class="material-symbols-outlined" style="color: #0058bc">check_circle</span>
-                        TOTAL ENTREGADOS
-                    </div>
-                    <div class="stat-value">1,248</div>
-                    <div class="stat-trend trend-up">+12% este mes</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <span class="material-symbols-outlined" style="color: #4c4aca">payments</span>
-                        RECAUDACIÓN
-                    </div>
-                    <div class="stat-value">$42,900</div>
-                    <div class="stat-trend trend-neutral">Ticket prom. $34.37</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <span class="material-symbols-outlined" style="color: #0058bc">timer</span>
-                        TIEMPO ENTREGA
-                    </div>
-                    <div class="stat-value">2.4 días</div>
-                    <div class="stat-trend trend-neutral">-0.5 vs ayer</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <span class="material-symbols-outlined" style="color: #006b27">sentiment_very_satisfied</span>
-                        SATISFACCIÓN
-                    </div>
-                    <div class="stat-value">98.2%</div>
-                    <div class="stat-trend trend-up">4.9/5 estrellas</div>
-                </div>
-            </div>
-            <app-client-table></app-client-table>
-        </main>
-    </div>
-</body>
-</html>-->
-<!--<button (click)="addClient()" matButton class="btn-add">Adicionar Cliente</button>
-
-<app-client-table></app-client-table>
--->

@@ -1,4 +1,38 @@
-<form [formGroup]="searchForm" (ngSubmit)="getCliente()">
-    <input type="text" formControlName="cliente">
-    <button type="submit" [disabled]="searchForm.invalid">Buscar cliente</button>
-</form>
+<div class="demo-card">
+  <div class="search-cliente-container">
+    
+    <div class="search-cliente-header">
+      <label class="search-cliente-label">
+        <span class="material-symbols-outlined">person_search</span>
+        <span>Cliente Vinculado <span class="required-star">*</span></span>
+      </label>
+    </div>
+    
+    <form
+      class="search-cliente-form"
+      [formGroup]="searchForm"
+      (ngSubmit)="getCliente()"
+    >
+      <div class="search-input-wrapper">
+        <span class="material-symbols-outlined">badge</span>
+        <input
+          formControlName="cliente"
+          placeholder="Buscar por CI: 123456-CH..."
+          type="text"
+        />
+      </div>
+      <button disabled="" type="submit" [disabled]="searchForm.invalid">
+        <span class="material-symbols-outlined" style="font-size: 18px"
+          >search</span
+        >
+        Buscar cliente
+      </button>
+    </form>
+    
+    <p class="search-cliente-helper">
+      <span class="material-symbols-outlined helper-icon">info</span>
+      Presiona buscar para seleccionar un cliente existente o registrar uno
+      nuevo.
+    </p>
+  </div>
+</div>

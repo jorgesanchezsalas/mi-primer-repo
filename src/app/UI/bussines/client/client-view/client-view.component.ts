@@ -3,12 +3,10 @@ import { ClientTableComponent } from '../client-table/client-table.component';
 import { MatDialog } from '@angular/material/dialog';
 import { ClientService } from '../../../services/client';
 import { ClientForm } from '../../../../componentes/formularios/client-form/client-form';
-import { ClientSearchByCiComponent } from "../client-search-by-ci/client-search-by-ci.component";
-import { ClientUseCase } from '../../../../../domain/usecases/client-use-case';
 import { ClientModel } from '../../../../../domain/models/client.model';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
-import { FormControl, FormGroup, FormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import moment from 'moment';
 import { DatosService } from '../../../services/datos.service';
 @Component({
@@ -24,7 +22,6 @@ import { DatosService } from '../../../services/datos.service';
 export class ClientViewComponent implements OnInit, OnDestroy{
   private _dialog = inject(MatDialog)
   private _clientService = inject(ClientService) 
-  private _clientUseCase = inject(ClientUseCase)
   private _authService = inject(AuthService)
   private _datosService = inject(DatosService)
   usuario = this._authService.usuarioComputed
@@ -58,11 +55,6 @@ export class ClientViewComponent implements OnInit, OnDestroy{
   }
 
   getMonth(){
-    /*this._clientUseCase.getAllClientsByMonth(this.usuario()!.taller,this.starMonth,this.endMonth).subscribe(res=>{
-      this.clientsMonth = res
-      this.clientRegister = this.clientsMonth.length
-    })
-    */
    this._datosService.clientes$.subscribe(res=>{
     if(res){
       this.clientsMonth = res.filter(fecha=>{
@@ -76,10 +68,6 @@ export class ClientViewComponent implements OnInit, OnDestroy{
   }
 
   getTotalCliente(){
-    /*this.subscription = this._clientUseCase.getAll(this.usuario()!.taller).subscribe(res=>{
-      this.clientes = res
-      this.totalCliente = this.clientes.length
-    })*/
    this._datosService.clientes$.subscribe(res=>{
     if(res){
       this.totalCliente = res.length
@@ -90,6 +78,13 @@ export class ClientViewComponent implements OnInit, OnDestroy{
 
   addClient(){
     this._clientService.editable = false
-    this._dialog.open(ClientForm)
+    this._dialog.open(ClientForm,{
+      width: '400px',
+      maxWidth: '90vw',
+      height: 'auto',
+      maxHeight: '96vh',
+      panelClass: 'custom-responsive-dialog',
+      disableClose: false
+    })
   }
 }

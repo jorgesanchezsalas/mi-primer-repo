@@ -11,7 +11,6 @@ import { UserModel } from "../../../domain/models/user.model";
 
 export class UserImplement extends UserRepository{
     
-    private noAutorizados = new BehaviorSubject<UserModel[]>([])
     userData = new BehaviorSubject<UserModel|null>(null)
     usuarios = new BehaviorSubject<UserModel[]>([])
     solicitudes = new BehaviorSubject<UserModel[]>([])
@@ -29,10 +28,10 @@ export class UserImplement extends UserRepository{
             }
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
+        
         if (error.code === 'permission-denied') {
           console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
+          
         } else {
           console.error('Error en snapshot:', error);
         }
@@ -67,10 +66,9 @@ export class UserImplement extends UserRepository{
                 )
             },
             (error) => {
-            // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
+            
             if (error.code === 'permission-denied') {
               console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-              // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
             } else {
               console.error('Error en snapshot:', error);
             }
@@ -81,46 +79,23 @@ export class UserImplement extends UserRepository{
         }
     
 
-    /*override getAllUsers(taller:string): Observable<UserModel[]> {
-        const refUsuarios = collection(this._db,'usuarios')
-        onSnapshot(refUsuarios,(datos)=>{
-            this.usuarios.next(
-                datos.docs.map(usuarios=>{
-                    return usuarios.data() as UserModel
-                })
-            )
-        },
-        (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
-        if (error.code === 'permission-denied') {
-          console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
-        } else {
-          console.error('Error en snapshot:', error);
-        }
-      })
-        return this.usuarios
-    }
-    */
+    
     override getAllSolicitudes(): Observable<UserModel[]> {
         const refUsuarios = collection(this._db,'solicitudes')
         const q = query(refUsuarios,where('autorizado','==',false))
         onSnapshot(q,(datos)=>{
             this.solicitudes.next(
                 datos.docs.map(usuarios=>{
-                    console.log('autorizados----',usuarios.data())
                     return usuarios.data() as UserModel
                 })
             )
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
-        if (error.code === 'permission-denied') {
-          console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
-        } else {
-          console.error('Error en snapshot:', error);
-        }
+            if (error.code === 'permission-denied') {
+            console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
+            } else {
+            console.error('Error en snapshot:', error);
+            }
       })
         return this.solicitudes
     }
@@ -130,7 +105,7 @@ export class UserImplement extends UserRepository{
     override updateAutorizado(id: string): void {
         const refUser = doc(this._db,'usuarios',id)
          updateDoc(refUser,{autorizado:true}).then(()=>{
-            console.log('Actualizado')
+            
          })
     }
 

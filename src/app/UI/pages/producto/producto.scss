@@ -1,12 +1,4 @@
-/*.btn-add{
-    background-color: rgb(218, 49, 49);
-    padding: 8px;
-    margin: 20px;
-    border-radius: 8px;
-    box-shadow: none;
-    border: none;
-    color: white;
-} */
+
 
 .main-wrapper {
     flex-grow: 1;
@@ -187,6 +179,29 @@
 .trend-neutral {
     color: #414755;
 }
+
+.btn-primary {
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: #0369a1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
+    }
 
 //Tablet: 768px a 1024px
 @media (max-width: 1024px) {

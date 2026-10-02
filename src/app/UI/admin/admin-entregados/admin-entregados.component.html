@@ -88,12 +88,10 @@
           </div>
         </div>
 
-        <div class="table-container">
+        <div class="table-card">
+          <div class="table-responsive">
           <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-            <ng-container matColumnDef="Nro">
-              <th mat-header-cell *matHeaderCellDef>No.</th>
-              <td mat-cell *matCellDef="let element">{{ element.Nro }}</td>
-            </ng-container>
+            
 
             <!-- Position Column -->
             <ng-container matColumnDef="fechaEntrega">
@@ -146,6 +144,12 @@
             </ng-container>
 
             <!-- Weight Column -->
+            <ng-container matColumnDef="observacionTecnica">
+              <th mat-header-cell *matHeaderCellDef>Observacion Tecnica</th>
+              <td mat-cell *matCellDef="let element">{{ element.observacionTecnica }}</td>
+            </ng-container>
+
+            <!-- Weight Column -->
             <ng-container matColumnDef="estado">
               <th mat-header-cell *matHeaderCellDef>Estado</th>
               <td mat-cell *matCellDef="let element">{{ element.estado }}</td>
@@ -155,6 +159,18 @@
             <ng-container matColumnDef="entrego">
               <th mat-header-cell *matHeaderCellDef>Entrego</th>
               <td mat-cell *matCellDef="let element">{{ element.entrego }}</td>
+            </ng-container>
+
+            <!-- Weight Column -->
+            <ng-container matColumnDef="costoRepuesto">
+              <th mat-header-cell *matHeaderCellDef>Costo Repuesto</th>
+              <td mat-cell *matCellDef="let element">{{ element.costoRepuesto }}</td>
+            </ng-container>
+
+            <!-- Weight Column -->
+            <ng-container matColumnDef="manoObra">
+              <th mat-header-cell *matHeaderCellDef>Mano Obra</th>
+              <td mat-cell *matCellDef="let element">{{ element.manoObra }}</td>
             </ng-container>
 
             <!-- Weight Column -->
@@ -175,57 +191,13 @@
             </tr>
           </table>
         </div>
+        <mat-paginator
+    [pageSize]="5"
+    [pageSizeOptions]="[5, 10, 25, 100]"
+    aria-label="Seleccionar página de entregados"
+  ></mat-paginator>
+        </div>
       </main>
     </div>
   </body>
 </html>
-<!--
-<form [formGroup]="formDate">
-  <input type="date" formControlName="fechaInicio">
-  <input type="date" formControlName="fechaFin">
-</form>
-<p>Reporte ganacia del Dia: {{getTotalDia()}}</p>
-<p>Reporte ganacia del mes: {{getTotalMes()}}</p>
-<p>Mes: {{inicioDay|date:'short'}}</p>
-<p>Mes: {{finDay|date:'short'}}</p>
-
-<div class="table-container">
-  <table>
-    <thead>
-      <tr>
-        <th>Fecha Entrega</th>
-        <th>Fecha Recepción</th>
-        <th>Cliente</th>
-        <th>Celular</th>
-        <th>Falla</th>
-        <th>Tecnico Asignado</th>
-        <th>Observaciones</th>
-        <th>Estado</th>
-        <th>Entrego</th>
-        <th>Costo</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (item of recepcion; track $index) {
-        <tr>
-          <td>{{ item.fechaEntregado | date: 'short' }}</td>
-          <td>{{ item.fecha | date: 'short' }}</td>
-          <td>{{ item.cliente?.nombre}} {{item.cliente?.apellidos}}</td>
-          <td>{{ item.celular?.marca}} {{item.celular?.modelo}}</td>
-          <td>{{ item.falla }}</td>
-          <td>{{ item.tecnicoAsignado }}</td>
-          <td>{{ item.observaciones }}</td>
-          <td>{{ item.estado }}</td>
-          <td>{{ item.entrego}}</td>
-          <td>{{ item.precio }}</td>
-          
-        </tr>
-      } @empty {
-        <tr>
-          <td colspan="2">No hay recepciones registrados.</td>
-        </tr>
-      }
-    </tbody>
-  </table>
-</div>
--->

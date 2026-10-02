@@ -1,7 +1,4 @@
-import { Component, inject, ViewChild } from '@angular/core';
-import { ClientService } from '../../services/client';
-import { ClientUseCase } from '../../../../domain/usecases/client-use-case';
-import { ClientForm } from "../../../componentes/formularios/client-form/client-form";
+import { Component, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -27,17 +24,14 @@ export class Producto {
 
   addItem(){
     this._productService.editable = false
-    this._dialog.open(ProductForm)
-  }
-  /*
- @ViewChild(ProductTable) private _producTable?: ProductTable
-
-  addItem(){
-    const dialogRef = this._dialog.open(ProductForm)
-    dialogRef.afterClosed().subscribe(() => {
-      this._producTable?.getAll()
+    this._dialog.open(ProductForm,{
+      width: '400px',
+      maxWidth: '90vw',
+      height: 'auto',
+      maxHeight: '96vh', 
+      panelClass: 'custom-responsive-dialog', 
+      disableClose: false
     })
-    
   }
-*/
+  
 }

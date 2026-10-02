@@ -31,10 +31,8 @@ export class ProductImplement extends ProductRepository{
             )
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
         if (error.code === 'permission-denied') {
           console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
         } else {
           console.error('Error en snapshot:', error);
         }
@@ -43,6 +41,7 @@ export class ProductImplement extends ProductRepository{
 
         return this.productos
     }
+
     override addProduct(taller:string,product: ProductModel): Promise<any> {
         const docRef = doc(this._db,'talleres',taller, 'productos',product.modelo)
         return setDoc(docRef,product)
@@ -68,7 +67,6 @@ export class ProductImplement extends ProductRepository{
                 }
             }),
             catchError((error) => {
-                    // Captura de errores de permisos o de red de forma limpia
                     if (error.code === 'permission-denied') {
                       console.error(
                         'Error: No tienes permisos para acceder a esta colección.',
@@ -77,29 +75,9 @@ export class ProductImplement extends ProductRepository{
                     } else {
                       console.error('Error al obtener el cliente:', error);
                     }
-                    // Si hay un error, devolvemos null para que la app no se rompa
                     return from([null]);
                   }),
         )
-        /*
-        onSnapshot(docRef,(data)=>{
-            if(data.exists()){
-                const productData = data.data() as ProductModel
-                this.producto.next(productData)
-            } else{
-                this.producto.next(null)
-            }
-        },
-        (error) => {
-        if (error.code === 'permission-denied') {
-          console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-        } else {
-          console.error('Error en snapshot:', error);
-        }
-      }
-    )
-
-        return this.producto.asObservable()*/
     }
 
     override searchProductByMarca(taller: string, marca: string): Observable<ProductModel[]> {
@@ -113,10 +91,8 @@ export class ProductImplement extends ProductRepository{
             )
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
         if (error.code === 'permission-denied') {
           console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
         } else {
           console.error('Error en snapshot:', error);
         }

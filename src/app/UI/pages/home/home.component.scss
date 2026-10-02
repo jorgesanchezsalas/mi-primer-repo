@@ -1,9 +1,90 @@
-.container{
-    min-height: 93vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid black;
+.welcome-container {
+  width: 100%;
+  min-height: calc(100vh - 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8fafc;
+  padding: 32px 20px;
+  font-family: 'Roboto', sans-serif;;
+}
+
+/* TARJETA AMPLIA Y CENTRADA */
+.welcome-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 64px 48px;
+  max-width: 850px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CONTENEDOR DEL LOGO */
+.brand-logo-wrapper {
+  width: 96px;
+  height: 96px;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 20px rgba(2, 132, 199, 0.25);
+}
+
+.brand-icon {
+  font-size: 52px;
+}
+
+/* ETIQUETA SUB-MARCA */
+.brand-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0284c7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  background-color: #e0f2fe;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+/* TÍTULOS Y DESCRIPCIÓN */
+.system-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 12px 0 16px 0;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  max-width: 650px;
+}
+
+.system-description {
+  font-size: 1.05rem;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 580px;
+}
+
+/* ADAPTACIÓN MÓVIL */
+@media screen and (max-width: 640px) {
+  .welcome-card {
+    padding: 40px 24px;
+  }
+
+  .system-title {
+    font-size: 1.6rem;
+  }
+
+  .system-description {
+    font-size: 0.95rem;
+  }
 }

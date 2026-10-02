@@ -12,8 +12,8 @@ import { Subscription } from 'rxjs';
   styleUrl: './trabajos-estados.component.scss'
 })
 export class TrabajosEstadosComponent implements OnInit, OnDestroy{
-      private _recepcionUseCase = inject(RecepcionUseCase)
       private _datosRecepcionServices = inject(DatosRecepcionService)
+      filtroActivo: string = '';
       subscriptionPendientes = Subscription.EMPTY
       subcriptionNoReparados = Subscription.EMPTY
       subcriptionReparados = Subscription.EMPTY
@@ -24,9 +24,6 @@ export class TrabajosEstadosComponent implements OnInit, OnDestroy{
       reparacion = 0
     
       ngOnInit(): void{
-        /*this.getAllPendiente()
-        this.getAllNoReparado()
-        this.getAllReparado()*/
         this.getAllEstados()
       }
       ngOnDestroy(): void {
@@ -38,43 +35,40 @@ export class TrabajosEstadosComponent implements OnInit, OnDestroy{
     
       getAllEstados(){
         this.subscriptionPendientes = this._datosRecepcionServices.getPendientes().subscribe(res=>{
-          if(res) console.log('reparacio11111',res)
           this.pendientes = res.length
         })
         this.subcriptionNoReparados= this._datosRecepcionServices.getNoReparados().subscribe(res=>{
           this.noReparados = res.length
         })
         this.subcriptionReparados = this._datosRecepcionServices.getReparados().subscribe(res=>{
-          if(res) console.log('reparacio2222',res)
           this.reparados = res.length
         })
         this.subcriptionReparacion = this._datosRecepcionServices.getReparacion().subscribe(res=>{
-         if(res) console.log('reparacion3333',res)
           this.reparacion = res.length
         })
       }
     
       getAllPendiente(){
-        console.log('Pendientes')
+        this.filtroActivo = 'pendiente'
         this._datosRecepcionServices.estado.next(ESTADOS.PENDIENTE)
         
       }
     
       getAllNoReparado(){
-        console.log('No reparados')
+        this.filtroActivo = 'noReparado'
         this._datosRecepcionServices.estado.next(ESTADOS.NO_REPARADO)
         
         
       }
       
       getAllReparado(){
-        console.log('Reparados')
+        this.filtroActivo = 'reparado'
         this._datosRecepcionServices.estado.next(ESTADOS.REPARADO)
         
       }
 
       getAllReparacion(){
-        console.log('Reparacion')
+        this.filtroActivo = 'reparacion'
         this._datosRecepcionServices.estado.next(ESTADOS.REPARACION)
       }
 }

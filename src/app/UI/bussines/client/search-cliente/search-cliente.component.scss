@@ -1,98 +1,249 @@
-/*form {
-  display: flex;
-  gap: 10px; 
-  max-width: 500px; 
-  margin: 20px 0;
-  padding: 15px;
-  background-color: #f9f9f9;
-  border-radius: 8px;
-  //box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-button {
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-}
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
 
-*/
+    .preview-wrapper {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
 
-form {
-  display: flex;
-  flex-direction: row; /* Uno al lado del otro en PC/Tablet */
-  align-items: center;
-  gap: 10px;           /* Espacio entre el input y el botón */
-  width: 100%;
-  max-width: 600px;    /* Limita el ancho máximo para que no se estire infinito en PC */
-  margin: 20px 0;      /* Margen exterior vertical */
-  box-sizing: border-box;
-}
+    .preview-header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
 
-/* --- Estilos para el Input de Texto --- */
-form input[type="text"] {
-  flex: 1;             /* Hace que el input ocupe todo el espacio disponible */
-  padding: 12px 16px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  outline: none;
-  background-color: #fff;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  box-sizing: border-box;
-}
+    .preview-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
 
-/* Efecto Focus al escribir en el input */
-form input[type="text"]:focus {
-  border-color: #3f51b5;
-  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.15);/*
+    .preview-header p {
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    
+    .demo-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+   
+    .search-cliente-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    
+    .search-cliente-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .search-cliente-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .search-cliente-label .material-symbols-outlined {
+      font-size: 17px;
+      color: #0284c7;
+    }
+
+    .search-cliente-label .required-star {
+      color: #ef4444;
+      font-weight: 700;
+      margin-left: 1px;
+    }
+
+    
+    .search-cliente-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-input-wrapper .material-symbols-outlined {
+      position: absolute;
+      left: 14px;
+      font-size: 20px;
+      color: #64748b;
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+
+    .search-input-wrapper input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px 0 46px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #0f172a;
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .search-input-wrapper input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .search-input-wrapper input:hover {
+      background-color: #ffffff;
+      border-color: #94a3b8;
+    }
+
+    .search-input-wrapper input:focus {
+      background-color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .search-input-wrapper:focus-within .material-symbols-outlined {
+      color: #0284c7;
+    }
+
+    
+    .search-cliente-form button[type="submit"] {
+      height: 48px;
+      padding: 0 22px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #0284c7;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .search-cliente-form button[type="submit"]:hover:not([disabled]) {
+      background-color: #0369a1;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .search-cliente-form button[type="submit"]:active:not([disabled]) {
+      transform: translateY(0);
+    }
+
   
-  border-color: #3b82f6; Azul moderno 
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);*/
-}
+    .search-cliente-form button[type="submit"][disabled] {
+      background-color: #94a3b8;
+      color: #ffffff;
+      border-color: transparent;
+      cursor: not-allowed;
+      box-shadow: none;
+      opacity: 0.75;
+      transform: none;
+    }
 
-  
-/* --- Estilos para el Botón de Buscar --- */
-form button[type="submit"] {
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: 600;
-  color: #fff;
-  background-color: #3b82f6;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  white-space: nowrap; /* Evita que el texto del botón se parta en dos líneas */
-  transition: background-color 0.2s ease, opacity 0.2s ease;
-  box-sizing: border-box;
-}
+    
+    .search-cliente-helper {
+      font-size: 12.5px;
+      color: #64748b;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
 
-/* Efecto Hover (pasar el mouse por encima) */
-form button[type="submit"]:hover:not([disabled]) {
-  background-color: #1d4ed8;
-}
+    .search-cliente-helper .helper-icon {
+      font-size: 15px;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
 
-/* --- ESTADO DESACTIVADO (Angular [disabled]) --- */
-form button[type="submit"]:disabled {
-  background-color: #9ca3af; /* Gris claro */
-  color: #d1d5db;
-  cursor: not-allowed;       /* Cursor de bloqueo */
-  opacity: 0.7;
-}
+    
+    @media screen and (max-width: 540px) {
+      .search-cliente-form {
+        flex-direction: column;
+        gap: 12px;
+      }
 
-/* --- RESPONSIVO: Celulares (Pantallas menores a 576px) --- */
-@media (max-width: 576px) {
-  form {
-    flex-direction: column;  /* El botón baja automáticamente */
-    align-items: stretch;    /* Estira ambos elementos al 100% del ancho */
-    gap: 12px;
-  }
+      .search-input-wrapper input {
+        height: 48px;
+        font-size: 16px; 
+        padding: 0 14px 0 44px;
+      }
 
-  form input[type="text"],
-  form button[type="submit"] {
-    width: 100%;             /* Ocupan todo el ancho del celular */
-  }
-}
+      .search-input-wrapper .material-symbols-outlined {
+        left: 13px;
+        font-size: 20px;
+      }
+
+      .search-cliente-form button[type="submit"] {
+        width: 100%;
+        height: 48px;
+        font-size: 15px;
+      }
+    }

@@ -2,16 +2,17 @@ import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { UserModel } from '../../../../domain/models/user.model';
 import { UserUseCase } from '../../../../domain/usecases/user-use-case';
 import { filter, Subscription, take } from 'rxjs';
-import { ReadDocumentService } from '../../services/read-document.service';
 import { AuthService } from '../../services/auth.service';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { UserService } from '../../services/user.service';
 import { UserFormComponent } from './user-form/user-form.component';
+import { UserTableComponent } from './user-table/user-table.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-admin-usuarios',
   standalone: true,
-  imports: [],
+  imports: [UserTableComponent],
   templateUrl: './admin-usuarios.component.html',
   styleUrl: './admin-usuarios.component.scss'
 })
@@ -21,13 +22,14 @@ export class AdminUsuariosComponent implements OnInit, OnDestroy {
   private _authService = inject(AuthService)
   private _matDialog = inject(MatDialog)
   private _userService = inject(UserService)
+  private _snackBar = inject(MatSnackBar)
   userTaller:UserModel|null = null
   
   constructor(private _userUserCase: UserUseCase){}
 
   ngOnInit(): void {
     this._authService.usuario.pipe(
-      filter(usuario => usuario !== null),
+      filter((usuario): usuario is UserModel => !!usuario),
       take(1)).subscribe(usuario => {
         this.userTaller = usuario
       })
@@ -40,7 +42,14 @@ export class AdminUsuariosComponent implements OnInit, OnDestroy {
 
   addUsuario(){
     this._userService.editable = false
-    this._matDialog.open(UserFormComponent)
+    this._matDialog.open(UserFormComponent,{
+      width: '420px',
+      maxWidth: '90vw',
+      height: 'auto',
+      maxHeight: '96vh', // <--- Evita que el modal se salga del viewport
+      panelClass: 'custom-responsive-dialog', // Clase global personalizada si la estás usando
+      disableClose: false
+    })
   }
 
   getAllNoAutorizados(){
@@ -61,8 +70,11 @@ export class AdminUsuariosComponent implements OnInit, OnDestroy {
     if(!confirmado) return
     if(this.userTaller)
       this._userUserCase.deleteUser(user.id).then(()=>{
-        alert('Usuario eliminado')
-        //this.getAll()  
+        this._snackBar.open('Usuario eliminado con éxito', 'Cerrar', {
+          duration: 3000, 
+          horizontalPosition: 'center', 
+          verticalPosition: 'top',
+        }); 
     })
   }
 

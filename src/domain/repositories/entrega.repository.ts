@@ -1,5 +1,4 @@
 import { Observable } from "rxjs";
-import { EntregaModel } from "../models/entrega.model";
 
 
 export abstract class EntregaRepository {

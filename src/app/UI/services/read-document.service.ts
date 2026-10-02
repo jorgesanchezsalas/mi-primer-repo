@@ -1,8 +1,7 @@
-import { inject, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { UserUseCase } from '../../../domain/usecases/user-use-case';
 import { UserModel } from '../../../domain/models/user.model';
-import { Auth, onAuthStateChanged, Unsubscribe, user, User } from '@angular/fire/auth';
-import { AuthService } from './auth.service';
+import { Auth, onAuthStateChanged, Unsubscribe } from '@angular/fire/auth';
 import { BehaviorSubject, Subscription } from 'rxjs';
 import { CARGOS } from '../core/constantes/constante-cargo';
 import { doc, Firestore, onSnapshot } from '@angular/fire/firestore';
@@ -100,63 +99,5 @@ export class ReadDocumentService {
   getSecretaria(){
     return this.secretaria.asObservable()
   }
-  /*
-  readDocument(){
-      
-      this._auth.onAuthStateChanged(res=>{
-        if(res){
-          this._userUseCase.readDocument(res.uid).subscribe(u=>{
-            if(u){
-              //this.isUser.next(true)
-              this.cargo.next(u.cargo)
-            } else {
-              //this.isUser.next(false)
-              this.cargo.next('')
-            }
-          })
-        }
-    })
-    return this.cargo.asObservable()
-  }
-
-  setCargo(user:User|null){
-    if(user){
-          this._userUseCase.readDocument(user.uid).subscribe(u=>{
-            if(u){
-              if(u.cargo === CARGOS.tecnico){
-                this.tecnico.next(true)
-              } else {
-                this.tecnico.next(false)
-              }
-              if(u.cargo === CARGOS.secretaria){
-                this.secretaria.next(true)
-              } else {
-                this.secretaria.next(false)
-              }
-            } else {
-              this.tecnico.next(false)
-              this.secretaria.next(false)
-            }
-          })
-    } else {
-      alert('No autenticado')
-    }
-  }
-
-  setAdmin(user: User|null){
-    if(user){
-      console.log('setAdmin',user)
-          const docRef = doc(this._db,'administradores',user.uid)
-          onSnapshot(docRef,(data)=>{
-            if(data.exists()){
-              this.admin.next(true)
-            } else {
-              this.admin.next(false)
-            }
-          })
-        }
-  }
-  */
-
 
 }

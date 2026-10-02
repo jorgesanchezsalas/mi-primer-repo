@@ -17,7 +17,6 @@ export class QuotationImplement extends QuotationRepository{
     }
 
     private _quotations = new BehaviorSubject<QuotationModel[]>([])
-    private _quotationFecha = new BehaviorSubject<QuotationModel[]>([])
     private _quotationDay = new BehaviorSubject<QuotationModel[]>([])
     override getAll(taller: string): Observable<QuotationModel[]> {
         const refQuotations = collection(this._db,'talleres',taller,'cotizaciones')
@@ -29,10 +28,8 @@ export class QuotationImplement extends QuotationRepository{
             )
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
         if (error.code === 'permission-denied') {
           console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
         } else {
           console.error('Error en snapshot:', error);
         }
@@ -52,10 +49,8 @@ export class QuotationImplement extends QuotationRepository{
             )
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
         if (error.code === 'permission-denied') {
           console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
         } else {
           console.error('Error en snapshot:', error);
         }
@@ -63,38 +58,13 @@ export class QuotationImplement extends QuotationRepository{
 
         return this._quotations.asObservable()
     }
-    /*
-    override getAllByFecha(taller: string, fechaStar: number, fechaEnd: number): Observable<QuotationModel[]> {
-        const refQuotations = collection(this._db,'talleres',taller,'cotizaciones')
-        const q = query(refQuotations, where('fecha','>=',fechaStar),where('fecha','<=',fechaEnd))
-        onSnapshot(q,(snapshot)=>{
-            this._quotationFecha.next(
-                snapshot.docs.map(docSnap => docSnap.data() as QuotationModel)
-            )
-        },
-        (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
-        if (error.code === 'permission-denied') {
-          console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
-        } else {
-          console.error('Error en snapshot:', error);
-        }
-      })
-
-      return this._quotationFecha.asObservable()
-    }
-    */
-   getAllByFecha(taller: string, fechaInicio: number, fechafin: number): Observable<QuotationModel[]> {
+    
+  getAllByFecha(taller: string, fechaInicio: number, fechafin: number): Observable<QuotationModel[]> {
   const refCotizaciones = collection(this._db, 'talleres', taller, 'cotizaciones');
-  const q = query(
-    refCotizaciones,
-    where('fecha', '>=', fechaInicio),
-    where('fecha', '<=', fechafin)
+  const q = query( refCotizaciones, where('fecha', '>=', fechaInicio), where('fecha', '<=', fechafin)
   );
 
   return new Observable<QuotationModel[]>((subscriber) => {
-    // Escucha directa en tiempo real mediante onSnapshot
     const unsubscribe = onSnapshot(q, 
       (snapshot) => {
         const datos = snapshot.docs.map(docSnap => docSnap.data() as QuotationModel);
@@ -106,7 +76,6 @@ export class QuotationImplement extends QuotationRepository{
       }
     );
 
-    // Retorno de limpieza automático al desascribirse
     return () => unsubscribe();
   });
 }
@@ -119,10 +88,8 @@ export class QuotationImplement extends QuotationRepository{
             )
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
         if (error.code === 'permission-denied') {
           console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
         } else {
           console.error('Error en snapshot:', error);
         }
@@ -135,11 +102,6 @@ export class QuotationImplement extends QuotationRepository{
         const docRef = doc(this._db,'talleres',taller,'cotizaciones',quotation.fecha.toString())
         return setDoc(docRef,quotation)
     }
-    /*
-    override addQuotation(quotation: QuotationModel): Promise<any> {
-        const docRef = doc(this._db,'cotizaciones',quotation.fecha.toString())
-        return setDoc(docRef,quotation)
-    }*/
 
     override deleteQuotation(taller:string,id: string): Promise<any> {
         const docRef = doc(this._db,'talleres',taller,'cotizaciones',id)

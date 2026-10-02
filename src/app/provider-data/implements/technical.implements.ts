@@ -28,10 +28,8 @@ export class TechnicalImplement extends TechnicalRepository{
             )
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
         if (error.code === 'permission-denied') {
           console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
         } else {
           console.error('Error en snapshot:', error);
         }
@@ -61,10 +59,9 @@ export class TechnicalImplement extends TechnicalRepository{
             }
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
+        
         if (error.code === 'permission-denied') {
           console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
         } else {
           console.error('Error en snapshot:', error);
         }

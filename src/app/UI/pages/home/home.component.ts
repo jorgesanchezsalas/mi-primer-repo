@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RegisterComponent } from "../register/register.component";
 import { UserModel } from '../../../../domain/models/user.model';
 import { ReadDocumentService } from '../../services/read-document.service';
 import { User } from '@angular/fire/auth';
@@ -12,7 +11,7 @@ import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RegisterViewComponent } from '../../bussines/register/register-view/register-view.component';
-import { LoginEmpleadoComponent } from "../login-empleado/login-empleado.component";
+
 
 @Component({
   selector: 'app-home',

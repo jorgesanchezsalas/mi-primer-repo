@@ -1,39 +1,41 @@
-import { Component, inject } from '@angular/core';
-import { MatButton } from "@angular/material/button";
-import { Router, RouterLink } from "@angular/router";
+import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Router } from "@angular/router";
 import { AuthService } from '../../services/auth.service';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RegisterComponent } from "../register/register.component";
+
+
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [MatButton, ReactiveFormsModule, RegisterComponent],
+  imports: [],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
-export class LoginComponent {
-  /*
-  authService = inject(AuthService)
-  router = inject(Router)
+export class LoginComponent implements OnDestroy{
+  private authService = inject(AuthService)
+  private router = inject(Router)
+  isLoading=signal<boolean>(false)
 
-  form = new FormGroup({
-    email: new FormControl('',[Validators.required]),
-    password: new FormControl('',[Validators.required])
-  })
 
-  onSubmit(){
-    if(this.form.valid){
-      const user = this.form.value
-      this.authService.loginUser(user.email!,user.password!).then(res=>{
-        this.router.navigate(['/home'])
-      })
+  async login(){
+    
+    try {
+      await this.authService.loginWithGoogle()
+      this.isLoading.set(true)
+      await this.router.navigate([''])
+    } catch(error:any) {
+      if (error?.code === 'auth/popup-closed-by-user') {
+      console.log('El usuario cerró la ventana de Google.');
+    } else {
+      console.error('Error durante el inicio de sesión:', error);
+    }
+    } finally {
+      this.isLoading.set(false)
     }
   }
 
-  loginGoogle(){
-    this.authService.loginGoogle()
-    this.router.navigate(['/home'])
+  ngOnDestroy(): void {
+    this.isLoading.set(false)
   }
-  */
+ 
 }

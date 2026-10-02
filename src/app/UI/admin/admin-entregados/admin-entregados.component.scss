@@ -1,52 +1,3 @@
-/*.table-container {
-  margin: 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-table {
-  width: 100%;
-  background-color: #fff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  overflow: hidden; 
-}
-
-
-thead {
-  background-color: #2c3e50;
-  color: #ffffff;
-  text-align: left;
-}
-
-th, td {
-  padding: 12px 15px;
-  border-bottom: 1px solid #ddd;
-}
-
-tbody tr:nth-child(even) {
-  background-color: #f8f9fa;
-}
-
-
-button {
-  padding: 6px 12px;
-  margin-right: 5px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-button:first-child { 
-  background-color: #022136;
-  color: white;
-}
-
-button:last-child { 
-  background-color: #f02009;
-  color: white;
-}
-*/
 .main-wrapper {
     flex-grow: 1;
     display: flex;
@@ -375,3 +326,188 @@ button {
     max-width: 100%; /* Toma todo el ancho en celulares */
   }
 }
+.table-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+/* WRAPPER CON SCROLL HORIZONTAL SOLO EN LA TABLA */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* TABLA MAT-TABLE */
+table.mat-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background-color: transparent;
+}
+
+/* ENCABEZADOS DE COLUMNA */
+th.mat-header-cell {/*
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 16px 20px;
+  border-bottom: 1.5px solid #e2e8f0;*/
+  background-color: #f0f9ff !important; /* Azul pastel visible */
+  color: #0369a1 !important;            /* Texto azul oscuro para contraste */
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 16px 20px;
+  border-bottom: 2px solid #bae6fd !important;
+}
+
+/* CELDAS DE CONTENIDO */
+td.mat-cell {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #ffffff !important;
+}
+:host ::ng-deep td.mat-mdc-cell,
+:host ::ng-deep td.mat-cell,
+td.mat-cell {
+  background-color: #ffffff !important; /* ◄ AQUÍ SE DEFINE EL COLOR BLANCO DE LAS FILAS */
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 0.2s ease;
+}
+
+
+
+/* BOTONES DE ACCIONES */
+.btn-edit {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 8px;
+}
+
+.btn-edit:hover {
+  background-color: #0284c7;
+  transform: translateY(-1px);
+}
+
+.btn-delete {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* PAGINADOR INTEGRADO CON MISMO BORDE Y ESTILO */
+:host ::ng-deep mat-paginator {
+  background-color: #f8fafc !important;
+      border-top: 2px solid #cbd5e1 !important;
+      color: #334155 !important;
+}
+
+:host ::ng-deep th.mat-mdc-header-cell,
+:host ::ng-deep th.mat-header-cell {
+  background-color: #f8fafc !important;
+      color: #334155 !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 16px 20px !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+}
+
+/* ACTIVAR CURSOR Y TRANSICIÓN EN LAS FILAS */
+:host ::ng-deep tr.mat-mdc-row,
+:host ::ng-deep tr.mat-row {
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+/* EFECTO HOVER EN LAS FILAS (APLICADO A LA FILA Y A SUS CELDAS TD) */
+:host ::ng-deep tr.mat-mdc-row:hover,
+:host ::ng-deep tr.mat-row:hover,
+:host ::ng-deep tr.mat-mdc-row:hover td,
+:host ::ng-deep tr.mat-row:hover td {
+  background-color: #f8fafc !important; /* Azul pastel sutil que resalta al pasar el mouse */
+  color: #0f172a !important;
+}
+
+/* RESPONSIVO PARA MÓVILES */
+@media (max-width: 600px) {
+  :host ::ng-deep .mat-mdc-paginator-container,
+  :host ::ng-deep .mat-paginator-container {
+    padding: 8px 12px !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+  }
+
+  :host ::ng-deep .mat-mdc-paginator-page-size-label,
+  :host ::ng-deep .mat-paginator-page-size-label {
+    display: none !important;
+  }
+
+  :host ::ng-deep .mat-mdc-paginator-range-label,
+  :host ::ng-deep .mat-paginator-range-label {
+    margin: 0 4px !important;
+    font-size: 11px !important;
+  }
+}
+
+:host ::ng-deep table.mat-table {
+  width: 100% !important;
+  table-layout: fixed !important; /* Forza a que las columnas se distribuyan proporcionalmente */
+}
+
+/* 2. CENTRAR EL TEXTO Y CONTENIDO DE ENCABEZADOS Y CELDAS */
+:host ::ng-deep th.mat-mdc-header-cell,
+:host ::ng-deep td.mat-mdc-cell {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* 3. CENTRAR LOS BOTONES EN LA COLUMNA DE ACCIONES */
+:host ::ng-deep td.mat-mdc-cell .action-buttons,
+.action-buttons {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px;
+}
+
+/* 4. (OPCIONAL) AJUSTAR ANCHOS PROPORCIONALES SI DESEAS MÁS ESPACIO EN ALGUNAS COLUMNAS */
+:host ::ng-deep .mat-column-carnet { width: 15%; }
+:host ::ng-deep .mat-column-nombre { width: 20%; }
+:host ::ng-deep .mat-column-apellidos { width: 25%; }
+:host ::ng-deep .mat-column-celular { width: 15%; }
+:host ::ng-deep .mat-column-acciones { width: 25%; }
+/*Celular: < a 768px*/
+

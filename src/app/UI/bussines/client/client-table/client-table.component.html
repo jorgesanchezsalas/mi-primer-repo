@@ -1,123 +1,59 @@
-<!--<div class="filters">
-                    <div class="filter-group search-group">
-                        <form [formGroup]="formSearch">
-                          <label>BUSCAR CLIENTE</label>
-                        <div class="input-with-icon">
-                            <span class="material-symbols-outlined">search</span>
-                            <input type="text"   formControlName="ci">
-                        </div>
-                        </form>
-                        
-                    </div>
-                    <div class="filter-group">
-                        <label>Mostrar</label>
-                        <select [(ngModel)]="todos" (ngModelChange)="getAllBySelect()">
-                            <option value="">Selecciona una opción</option>
-                            <option value="Todos">Todos</option>
-                        </select>
-                    </div>
-                    <button class="btn-secondary" >
-                        <span class="material-symbols-outlined">filter_list</span>
-                        Buscar
-                    </button>
-                </div>
-<!--<div class="table-container">
-  <table>
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Nombre del Cliente</th>
-        <th>Apellidos</th>
-        <th>Nro. Celular</th>
-        <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-      @for (item of clientes; track $index) {
-        <tr>
-          <td data-label="#">{{ $index + 1 }}</td>
-          <td data-label="Nombre">{{ item.nombre }}</td>
-          <td data-label="Apellido Paterno">{{ item.apellidos }}</td>
-          <td data-label="Apellido Materno">{{ item.celular }}</td>
-          <td>
-            <button (click)="updateClient(item)" class="btn-edit">Editar</button>
-            <button (click)="deleteClient(item)" class="btn-delete">Eliminar</button>
-          </td>
-        </tr>
-      } @empty {
-        <tr>
-          <td colspan="2">No hay clientes registrados.</td>
-        </tr>
-      }
-    </tbody>
-  </table>
-</div>
--->
-
-<!--
-<div class="buscador-container">
-  <mat-form-field appearance="outline" class="buscador-full-width">
-      <mat-label>Buscar Cliente</mat-label>
-      <input matInput (keyup)="applyFilter($event)" placeholder="Ej. Juan Pérez o 77123456" #input>
-    </mat-form-field>
-</div>
--->
 
 <div class="tabla-header">
     <div class="buscador-wrapper">
       <mat-form-field appearance="outline" class="buscador-input">
         <mat-label>Buscar cliente...</mat-label>
-        <input matInput (keyup)="applyFilter($event)" #input>
+        <input matInput (keyup)="applyFilter($event)" #input />
       </mat-form-field>
     </div>
   </div>
 
+<div class="table-card">
+  
+  <div class="table-responsive">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z0">
+      <ng-container matColumnDef="carnet">
+        <th mat-header-cell *matHeaderCellDef>Carnet</th>
+        <td mat-cell *matCellDef="let element">{{ element.carnet }}</td>
+      </ng-container>
 
-<div class="table-container">
-  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef>Nombre</th>
+        <td mat-cell *matCellDef="let element">{{ element.nombre }}</td>
+      </ng-container>
 
-  <ng-container matColumnDef="Nro">
-    <th mat-header-cell *matHeaderCellDef> No. </th>
-    <td mat-cell *matCellDef="let element"> {{element.Nro}} </td>
-  </ng-container>
+      <ng-container matColumnDef="apellidos">
+        <th mat-header-cell *matHeaderCellDef>Apellidos</th>
+        <td mat-cell *matCellDef="let element">{{ element.apellidos }}</td>
+      </ng-container>
 
-  <!-- Position Column -->
-  <ng-container matColumnDef="nombre">
-    <th mat-header-cell *matHeaderCellDef> Nombre </th>
-    <td mat-cell *matCellDef="let element"> {{element.nombre}} </td>
-  </ng-container>
+      <ng-container matColumnDef="celular">
+        <th mat-header-cell *matHeaderCellDef>Celular</th>
+        <td mat-cell *matCellDef="let element">{{ element.celular }}</td>
+      </ng-container>
 
-  <!-- Name Column -->
-  <ng-container matColumnDef="apellidos">
-    <th mat-header-cell *matHeaderCellDef> Apellidos </th>
-    <td mat-cell *matCellDef="let element"> {{element.apellidos}} </td>
-  </ng-container>
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let element">
+          <button (click)="updateClient(element)" class="btn-edit">Editar</button>
+          <button (click)="deleteClient(element)" class="btn-delete">Eliminar</button>
+        </td>
+      </ng-container>
 
-  <!-- Weight Column -->
-  <ng-container matColumnDef="celular">
-    <th mat-header-cell *matHeaderCellDef> Celular </th>
-    <td mat-cell *matCellDef="let element"> {{element.celular}} </td>
-  </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 
-  <!-- Symbol Column -->
-  <ng-container matColumnDef="acciones">
-    <th mat-header-cell *matHeaderCellDef> Acciones </th>
-    <td mat-cell *matCellDef="let element">
-        <button (click)="updateClient(element)" class="btn-edit">Editar</button>
-        <button (click)="deleteClient(element)" class="btn-delete">Eliminar</button>
-    </td>
-  </ng-container>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="5">
+          No data matching the filter "{{ input.value }}"
+        </td>
+      </tr>
+    </table>
+  </div>
 
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-
-  <!-- Row shown when there is no matching data. -->
-  <tr class="mat-row" *matNoDataRow>
-    <td class="mat-cell" colspan="5">No data matching the filter "{{input.value}}"</td>
-  </tr>
-</table>
-
-<mat-paginator [pageSize]="5"
-                 [pageSizeOptions]="[5, 10, 25, 100]"
-                 aria-label="Seleccionar página de clientes"></mat-paginator>
+  <mat-paginator
+    [pageSize]="5"
+    [pageSizeOptions]="[5, 10, 25, 100]"
+    aria-label="Seleccionar página de clientes"
+  ></mat-paginator>
 </div>

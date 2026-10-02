@@ -24,4 +24,5 @@ export interface RecepcionModel {
     costoRepuesto: number
     manoObra: number
     precio: number
+    observacionTecnica:string
 }

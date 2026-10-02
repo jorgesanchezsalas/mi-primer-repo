@@ -19,21 +19,17 @@ export class DatosService {
   ) { }
 
   getAll(taller:string){
-      //if(this.userTaller)
-      console.log('taller',taller)
-      this._clientUseCase.getAll(taller).subscribe(res=>{
-        console.log('clientes',res)
-        //this.clientes.set(res)
-        this.clientes$.next(res)
-      })
-      this._productUseCase.getAll(taller).subscribe(res=>{
-        this.productos$.next(res)
-      })
+    this._clientUseCase.getAll(taller).subscribe(res=>{
+      this.clientes$.next(res)
+    })
+    this._productUseCase.getAll(taller).subscribe(res=>{
+      this.productos$.next(res)
+    })
       
     }
 
-    getClients(){
-      this.clientes$.asObservable()
-    }
+  getClients(){
+    this.clientes$.asObservable()
+  }
 
 }

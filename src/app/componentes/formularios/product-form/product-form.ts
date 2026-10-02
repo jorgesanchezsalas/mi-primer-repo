@@ -1,14 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-
 import { ProductUseCase } from '../../../../domain/usecases/product-use-case';
 import { ProductService } from '../../../UI/services/product';
-import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { ProductModel } from '../../../../domain/models/product.model';
-import { ReadDocumentService } from '../../../UI/services/read-document.service';
-import { UserModel } from '../../../../domain/models/user.model';
 import { AuthService } from '../../../UI/services/auth.service';
 import { filter, take } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-product-form',
@@ -24,11 +22,11 @@ export class ProductForm {
 
   private _productUseCase = inject(ProductUseCase)
   private _productService = inject(ProductService)
-  private _data = inject<ProductModel | null>(MAT_DIALOG_DATA,{ optional: true})
   private _authService = inject(AuthService)
+  private _dialogRef = inject(MatDialogRef<ProductForm>);
+  private _snackBar = inject(MatSnackBar)
   userTaller: string= ''
   isEdit = this._productService.editable
-  private _modeloOriginal = ''
   productForm = this._productService.productForm
 
   constructor(){
@@ -49,22 +47,46 @@ export class ProductForm {
   addProduct(){
     if(this.userTaller){
       const product: ProductModel = {
-        marca: this.productForm.value.marca,
-        modelo: this.productForm.value.modelo
+        marca: this.capitalizarTexto(this.productForm.value.marca),
+        modelo: this.capitalizarTexto(this.productForm.value.modelo)
       }
       if(this.isEdit){
         this._productUseCase.updateProduct(this.userTaller,product.modelo,product).then(()=>{
-          alert('Modelo Actualizado')
+          this._snackBar.open('Producto actualizado con éxito', 'Cerrar', {
+          duration: 3000, 
+          horizontalPosition: 'center', 
+          verticalPosition: 'top', 
+        });
+
+        this.closeForm(true);
         })
       } else {
         this._productUseCase.addProduct(this.userTaller,product).then(()=>{
-        alert('Modelo Adicionado')
+        this._snackBar.open('Producto adicionado con éxito', 'Cerrar', {
+          duration: 3000, 
+          horizontalPosition: 'center', 
+          verticalPosition: 'top', 
+        });
+
+        this.closeForm(true);
         this.productForm.reset()
       })
       }
     }
-    
-    
+
   }
   
+  capitalizarTexto(texto: string): string {
+    if (!texto) return '';
+    return texto
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .map(palabra => palabra.charAt(0).toUpperCase() + palabra.slice(1))
+      .join(' ')
+  }
+
+  closeForm(result: boolean = false): void {
+    this._dialogRef.close(result);
+  }
 }

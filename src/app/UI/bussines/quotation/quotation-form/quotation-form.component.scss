@@ -1,128 +1,440 @@
-/*form {
-  display: flex;
-  gap: 10px; 
-  max-width: 500px; 
-  margin: 20px 0;
-  padding: 15px;
-  background-color: #f9f9f9;
-  border-radius: 8px;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-
-button {
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-}
-*/
-h2{
-  text-align: center;
-}
-.client-form {
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: 16px; /* Espaciado uniforme entre filas */
-  padding: 8px 4px;
-  width: 100%;
-  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
 }
 
-/* --- Grupos de Campos (Label + Input) --- */
+/* ENCABEZADO Y MODAL DIALOG */
+.card-header,
+[mat-dialog-title],
+.mat-mdc-dialog-title {
+  margin: 0 !important;
+  padding: 22px 28px 18px !important;
+  border-bottom: 1px solid #f1f5f9;
+  background-color: #ffffff;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+.card-header::before,
+.card-header::after,
+[mat-dialog-title]::before,
+[mat-dialog-title]::after,
+.mat-mdc-dialog-title::before,
+.mat-mdc-dialog-title::after {
+  display: none !important;
+  content: none !important;
+}
+
+.header-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  width: 100%;
+}
+
+.header-badge-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.15);
+}
+
+.header-badge-icon .material-symbols-outlined {
+  font-size: 26px;
+}
+
+.header-text h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.header-text p {
+  margin: 3px 0 0 0;
+  padding: 0;
+  font-size: 0.84rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+/* CUERPO DEL DIÁLOGO */
+.dialog-content-body,
+[mat-dialog-content] {
+  margin: 0;
+  padding: 24px 28px;
+  background-color: #ffffff;
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.dialog-content-body form,
+[mat-dialog-content] form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+app-search-cliente,
+app-search-producto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ENTIDAD SELECCIONADA (CARD OK) */
+.selected-entity-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  transition: all 0.2s ease;
+}
+
+.selected-entity-card .entity-icon {
+  font-size: 22px;
+  color: #0284c7;
+  flex-shrink: 0;
+}
+
+.selected-entity-card .entity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.selected-entity-card .entity-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #0369a1;
+}
+
+.selected-entity-card p.entity-value {
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+/* MENSAJES DE ERROR CUANDO NO HAY SELECCIÓN */
+.error-messages2 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  padding-left: 2px;
+}
+
+.error-text2 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #dc2626;
+  line-height: 1.3;
+}
+
+.error-icon2 {
+  font-size: 15px;
+  color: #dc2626;
+}
+
+/* FORMULARIOS E INPUTS */
 .form-group {
   display: flex;
-  flex-direction: column; /* Por defecto en móvil: Label arriba, Input abajo */
+  flex-direction: column;
   gap: 6px;
   width: 100%;
 }
 
-/* --- Estilos de las Etiquetas (Labels) --- */
-.form-group label {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  color: #333333;
+.form-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
 }
 
-/* --- Estilos de los Inputs (Estilo Moderno y Limpio) --- */
-.form-group input {
+.required-star {
+  color: #ef4444;
+  font-weight: 800;
+  margin-left: 3px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
   width: 100%;
-  padding: 10px 12px;
-  font-size: 15px;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
-  background-color: #ffffff;
-  color: #333333;
-  transition: all 0.3s ease;
-  box-sizing: border-box;
 }
 
-/* Efecto al hacer foco en el Input */
-.form-group input:focus {
-  border-color: #3f51b5; /* Azul clásico de Angular Material */
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.15);
+.input-wrapper .input-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 20px;
+  color: #64748b;
+  pointer-events: none;
+  transition: color 0.2s ease;
 }
 
-/* Estilo para el input de Carnet cuando es Solo Lectura (Edición) */
-.form-group input[readonly] {
-  background-color: #f5f5f5;
-  color: #777777;
-  border-color: #e0e0e0;
-  cursor: not-allowed;
+.input-wrapper:focus-within .input-icon {
+  color: #0284c7;
 }
 
-/* --- Botón del Modal --- */
-button[matDialogClose] {
-  padding: 10px 20px;
+.form-control {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px 0 46px;
   font-size: 14px;
-  font-weight: 600;
-  border: none;
+  font-family: inherit;
+  color: #0f172a;
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.form-control:hover {
+  background-color: #ffffff;
+  border-color: #94a3b8;
+}
+
+.form-control:focus {
+  background-color: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.input-has-currency {
+  padding-right: 58px;
+}
+
+.currency-tag {
+  position: absolute;
+  right: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  pointer-events: none;
+  text-transform: uppercase;
+  background-color: #f1f5f9;
+  padding: 3px 6px;
   border-radius: 6px;
-  background-color: #3f51b5;
-  color: white;
+  border: 1px solid #e2e8f0;
+}
+
+.input-hint {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+  padding-left: 2px;
+  line-height: 1.35;
+}
+
+.costs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+/* RESUMEN TOTAL */
+.total-summary-card {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1.5px solid #bae6fd;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
+}
+
+.total-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.total-label-text {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #0369a1;
+}
+
+.total-label-desc {
+  font-size: 11.5px;
+  color: #0284c7;
+  margin-top: 2px;
+}
+
+.total-amount {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #0c4a6e;
+  letter-spacing: -0.02em;
+}
+
+/* ACCIONES Y BOTONES */
+.dialog-actions,
+[mat-dialog-actions],
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 28px 24px;
+  border-top: 1px solid #f1f5f9;
+  background-color: #ffffff;
+  margin: 0;
+}
+
+.btn-secondary {
+  height: 46px;
+  padding: 0 18px;
+  background: transparent;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  font-family: inherit;
+  transition: all 0.2s ease;
 }
 
-button[matDialogClose]:hover:not(:disabled) {
-  background-color: #303f9f;
+.btn-secondary:hover {
+  background: #f8fafc;
+  color: #1e293b;
+  border-color: #94a3b8;
 }
 
-/* Estado Deshabilitado del Botón (Formulario Inválido) */
-button[matDialogClose]:disabled {
-  background-color: #cccccc;
-  color: #888888;
-  cursor: not-allowed;
+.btn-primary {
+  height: 46px;
+  padding: 0 22px;
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+  transition: all 0.2s ease;
 }
 
+.btn-primary .material-symbols-outlined {
+  font-size: 18px;
+}
 
-/* ==========================================================================
-   RESPONSIVIDAD (Media Queries)
-   ========================================================================== */
+.btn-primary:hover:not([disabled]) {
+  background: #0369a1;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  transform: translateY(-1px);
+}
 
-/* 📱 TABLETS (Pantallas medianas - desde 600px en adelante) */
-@media (min-width: 600px) {
-  .client-form {
-    /* Convertimos el formulario en una rejilla de 2 columnas */
-    display: grid;
-    grid-template-columns: repeat(1, 1fr); 
-    gap: 20px;
+.btn-primary[disabled] {
+  background-color: #94a3b8 !important;
+  color: #f1f5f9 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+  opacity: 0.7;
+}
+
+/* RESPONSIVO */
+@media screen and (max-width: 640px) {
+  body {
+    padding: 16px 12px 28px;
   }
-  
-  /* Hacemos que el botón en pantallas grandes se alinee a la derecha */
-  [mat-dialog-actions] {
-    justify-content: flex-end;
-    padding-top: 12px;
+
+  .card-header,
+  [mat-dialog-title] {
+    padding: 16px 18px 14px !important;
+  }
+
+  .dialog-content-body,
+  [mat-dialog-content] {
+    padding: 18px 18px;
+  }
+
+  .dialog-actions,
+  [mat-dialog-actions],
+  .card-footer {
+    padding: 14px 18px 20px;
   }
 }
 
-/* 💻 PC / LAPTOPS (Pantallas grandes - desde 992px en adelante) */
-@media (min-width: 992px) {
-  .client-form {
-    gap: 24px; /* Un poco más de espacio en pantallas grandes */
+@media screen and (max-width: 520px) {
+  .costs-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .form-control {
+    font-size: 16px;
+    height: 48px;
+  }
+
+  .dialog-actions,
+  [mat-dialog-actions],
+  .card-footer {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .btn-secondary,
+  .btn-primary {
+    width: 100%;
+    justify-content: center;
   }
 }

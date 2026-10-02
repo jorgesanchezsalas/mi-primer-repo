@@ -4,9 +4,9 @@ import { ClientModel } from '../../../../../domain/models/client.model';
 import { ClientUseCase } from '../../../../../domain/usecases/client-use-case';
 import { ClientProductService } from '../../../services/client-product.service';
 import { filter, Subscription, take } from 'rxjs';
-import { ReadDocumentService } from '../../../services/read-document.service';
 import { UserModel } from '../../../../../domain/models/user.model';
 import { AuthService } from '../../../services/auth.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-search-cliente',
@@ -20,9 +20,9 @@ import { AuthService } from '../../../services/auth.service';
 export class SearchClienteComponent implements OnInit, OnDestroy{
   private _clientUseCase = inject(ClientUseCase)
   private _cliente_product_service = inject(ClientProductService)
-  //private _readDocumentService = inject(ReadDocumentService)
   private _authService = inject(AuthService)
-  //userTaller: UserModel|null=null
+  private _snackBar = inject(MatSnackBar)
+
   userTaller: string = ''
   subscriptionSearchCliente =Subscription.EMPTY
   clienteData:ClientModel|null = null
@@ -36,23 +36,16 @@ export class SearchClienteComponent implements OnInit, OnDestroy{
 
   ngOnInit(): void {
     this._authService.usuario.pipe(
-      filter(usuario => usuario !== null),
+      filter((usuario): usuario is UserModel => !!usuario),
       take(1)).subscribe(usuario=>{
         this.userTaller = usuario.taller
       })
-    //this.getAuth()
   }
 
   ngOnDestroy(): void {
     this.subscriptionSearchCliente.unsubscribe()
   }
-  /*
-  getAuth(){
-      this._readDocumentService.getUsuarioTaller().subscribe(res=>{
-        this.userTaller = res
-      })
-    }
-*/
+ 
   searchFormInit(){
     this.searchForm = this._formBuilder.group({
       cliente:['',[Validators.required]]
@@ -66,19 +59,24 @@ export class SearchClienteComponent implements OnInit, OnDestroy{
       this.subscriptionSearchCliente.unsubscribe();
     }
         if (res) {
-          console.log('Cliente encontrado con éxito:', res);
           this.clienteData = res;
           this._cliente_product_service.client.next(this.clienteData);
-          alert('Cliente Encontrado')
+          this._snackBar.open('Cliente Encontrado con éxito', 'Cerrar', {
+          duration: 3000, 
+          horizontalPosition: 'center', 
+          verticalPosition: 'top',
+        });
         } else {
-          console.log('La base de datos respondió, pero el cliente NO existe.');
-          this.clienteData = null; // Limpiamos el estado anterior
+          this.clienteData = null; 
           this._cliente_product_service.client.next(null);
-          alert('Cliente no encontrado');
+          this._snackBar.open('Cliente no encontrado', 'Cerrar', {
+          duration: 3000, 
+          horizontalPosition: 'center', 
+          verticalPosition: 'top',
+        });
         }
        
-        /* this.clienteData = res
-        this._cliente_product_service.client.next(this.clienteData)*/
+       
     })
     }
 

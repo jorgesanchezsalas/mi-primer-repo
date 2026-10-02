@@ -7,8 +7,7 @@ import { GastosModel, GastosModelId } from "../models/gastos.model";
     providedIn: 'root'
 })
 
-export class GastosUseCase {
-    constructor(private _repository: GatosRepository){
+export class GastosUseCase {constructor(private _repository: GatosRepository){
     }
     addGastos(taller: string,data:GastosModel):Promise<void>{
         return this._repository.addGastos(taller,data)

@@ -21,8 +21,6 @@ export class TrabajosTableComponent implements OnInit, OnDestroy{
   private _datosRecepcionServices = inject(DatosRecepcionService)
   private _authService = inject(AuthService)
   userTaller: string = ''
-  //private _readDocumentService = inject(ReadDocumentService)
-  //userTaller: UserModel|null=null
   dataSource: RecepcionModel[] = []
   subscriptionGetEstado = Subscription.EMPTY
   subscriptionGetPendiente = Subscription.EMPTY
@@ -36,12 +34,10 @@ export class TrabajosTableComponent implements OnInit, OnDestroy{
   
   ngOnInit(): void {
     this._authService.usuario.pipe(
-      filter(usuario => usuario !== null),
+      filter((usuario): usuario is UserModel => !!usuario),
       take(1)).subscribe(usuario =>{
         this.userTaller = usuario.taller
       })
-    //this.getAll()
-    //this.getAuth()
     this.getEstado()
     
    }
@@ -56,14 +52,6 @@ export class TrabajosTableComponent implements OnInit, OnDestroy{
     this.subscriptionGetPendiente.unsubscribe()
     this.subscriptionGetReparado.unsubscribe()
   }
-/*
-  getAuth(){
-    this._readDocumentService.getUsuarioTaller().subscribe(res=>{
-      this.userTaller = res
-      this.getAll()
-      this.getEstado()
-    })
-  }*/
   
     getEstado(){
   
@@ -87,7 +75,6 @@ export class TrabajosTableComponent implements OnInit, OnDestroy{
       }
       if(estado === ESTADOS.REPARACION){
         this.subscriptionGetReparacion = this._datosRecepcionServices.getReparacion().subscribe(res=>{
-          console.log('tabla reparacion',res)
           this.dataSource = res
         })
       }

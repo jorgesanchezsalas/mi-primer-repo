@@ -16,7 +16,7 @@
       @for (item of dataSource(); track $index) {
         <tr>
           <td>{{ item.fecha | date: 'full' }}</td>
-          <td>{{ item.cliente?.nombre}} {{item.cliente?.apellidoPaterno}}</td>
+          <td>{{ item.cliente?.nombre}} {{item.cliente?.apellidos}}</td>
           <td>{{ item.celular?.marca}} {{item.celular?.modelo}}</td>
           <td>{{ item.falla }}</td>
           <td>{{ item.tecnicoAsignado }}</td>

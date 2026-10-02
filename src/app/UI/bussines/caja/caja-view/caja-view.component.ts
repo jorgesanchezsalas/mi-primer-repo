@@ -15,5 +15,7 @@ export class CajaViewComponent {
     ganaciaDia: 0
   })
 
-  
+  actualizarMetricasCaja(metricas: { reparados: number; noReparados: number; ganaciaDia: number }) {
+    this.conteoEquipos.set(metricas);
+  }
 }

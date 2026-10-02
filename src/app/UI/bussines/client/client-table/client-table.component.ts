@@ -14,6 +14,7 @@ import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { DatosService } from '../../../services/datos.service';
 import { MatPaginator } from "@angular/material/paginator";
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-client-table',
@@ -34,19 +35,26 @@ export class ClientTableComponent implements OnInit, OnDestroy{
     private _clientService = inject(ClientService)
     private _authService = inject(AuthService)
     private _datosService = inject(DatosService)
+    private _snackBar = inject(MatSnackBar)
     //userTaller: UserModel|null= null
     userTaller: string = ''
     subscriptionGetAll = Subscription.EMPTY
     idCarnet = signal<string>('')
     todos = signal<string>('')
     
-    displayedColumns: string[] = ['Nro','nombre', 'apellidos', 'celular','acciones'];
+    displayedColumns: string[] = ['carnet','nombre', 'apellidos', 'celular','acciones'];
     dataSource = new MatTableDataSource();
     onDestroy$: Subject<boolean>= new Subject()
 
     @ViewChild(MatPaginator) paginator!: MatPaginator;
+
     ngOnInit(): void {
-      this.getAll()
+      this._authService.usuario.pipe(
+      filter((usuario): usuario is UserModel => !!usuario),
+      take(1)).subscribe(usuario => {
+        this.userTaller = usuario.taller
+        this.getAll()
+      })
     }
 
     ngOnDestroy(): void {
@@ -70,53 +78,7 @@ export class ClientTableComponent implements OnInit, OnDestroy{
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;
   }
-
-/*
-    getAllSelect(){
-      this.subscriptionGetAll = this._clientUseCase.getAll(this.userTaller).subscribe(res=>{
-        this.clientes= res
-      })
-    }
-    
-    getAll(){
-      //if(this.userTaller)
-      this.subscriptionGetAll = this._clientUseCase.getAll(this.userTaller).subscribe(res=>{
-        this.clientes= res
-        this.dataSource.data = res
-      })
-      
-    }
-    
-
-    getAllBySelect(){
-      if(this.userTaller){
-        if(this.todos() === 'Todos'){
-        this.getAll()
-        setTimeout(()=>{
-          this.todos.set('')
-        },50)
-      }
-      }
-    }
-
-    getCliente(ci:string){
-      this.subscriptionGetAll = this._clientUseCase.searchClientByCi(this.userTaller,ci).subscribe(res=>{
-        if(res){
-          console.log(res)
-          this.cliente = res
-          this.clientes.length = 0
-          this.clientes.push(this.cliente)
-          this.idCarnet.set('')
-        } else {
-          this.idCarnet.set('')
-        }
-      })
-    }
-
-    getTotalClientes(){
-      return this.clientes.length
-    }
-  */
+  
     updateClient(client: ClientModel){
       this._clientService.editForm(client)
       this._clientService.editable = true
@@ -128,9 +90,13 @@ export class ClientTableComponent implements OnInit, OnDestroy{
       if(!confirmado) return
       if(this.userTaller)
       this._clientUseCase.deleteClient(this.userTaller,client.carnet).then(()=>{
-        alert('cliente eliminado')
-        //this.getAll()  
+        this._snackBar.open('Cliente Eliminado con éxito', 'Cerrar', {
+          duration: 3000, 
+          horizontalPosition: 'center', 
+          verticalPosition: 'top',
+        });
       })
       
     }
+   
 }

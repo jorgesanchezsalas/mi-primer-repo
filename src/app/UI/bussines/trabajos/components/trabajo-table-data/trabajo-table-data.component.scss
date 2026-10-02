@@ -109,80 +109,344 @@ button:last-child {
   background-color: #f02009;
   color: white;
 }
+ 
 
-/*.table-container {
-  margin: 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-table {
-  width: 100%;
-  background-color: #fff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  overflow: hidden; 
-}
-
-
-thead {
-  background-color: #2c3e50;
-  color: #ffffff;
-  text-align: left;
-}
-
-th, td {
-  padding: 12px 15px;
-  border-bottom: 1px solid #ddd;
-}
-
-tbody tr:nth-child(even) {
-  background-color: #f8f9fa;
-}
-
-------
-
-button {
-  padding: 6px 12px;
-  margin-right: 5px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-  
-
-button:first-child { 
-  background-color: #022136;
-  color: white;
-}
-
-button:last-child { 
-  background-color: #f02009;
-  color: white;
-}
-
-
+  /* CONTENEDOR PRINCIPAL DE LA TABLA */
 .table-container {
   width: 100%;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch; 
   margin-top: 20px;
 }
 
+/* TABLA BASE */
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 800px; 
-}
-
-th, td {
-  padding: 12px 8px;
   text-align: left;
-  border-bottom: 1px solid #ddd;
   font-size: 14px;
+  color: #334155;
 }
 
-tbody tr:nth-child(even) {
-  background-color: #f8f9fa;
+/* ENCABEZADO DE LA TABLA */
+thead {
+  background-color: #f8fafc;
+  border-bottom: 1.5px solid #e2e8f0;
 }
-  */
+
+th {
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #334155 !important;
+  white-space: nowrap;
+}
+
+/* CUERPO DE LA TABLA Y FILAS */
+tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+td {
+  padding: 14px 18px;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+/* ESTILO PARA FILA VACÍA (@empty) */
+tbody tr td[colspan] {
+  text-align: center;
+  padding: 32px 18px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* BOTONES DE ACCIÓN */
+td button {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-right: 6px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+td button:last-child {
+  margin-right: 0;
+}
+
+/* 1. Botón Acción: Pasar a Reparación (Naranja) */
+button[click*="reparacion"] {
+  background-color: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+}
+
+button[click*="reparacion"]:hover {
+  background-color: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+  box-shadow: 0 2px 4px rgba(234, 88, 12, 0.2);
+}
+
+/* 2. Botón Acción: Reparado (Verde) */
+button[click*="reparar("] {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+
+button[click*="reparar("]:hover {
+  background-color: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 2px 4px rgba(22, 163, 74, 0.2);
+}
+
+/* 3. Botón Acción: No Reparado (Rojo) */
+button[click*="noReparado("] {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+button[click*="noReparado("]:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+}
+
+/* 4. Botón Acción: NR-RE (Gris / Púrpura secundario) */
+button[click*="noReparadoEmpleado"] {
+  background-color: #f8fafc;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+button[click*="noReparadoEmpleado"]:hover {
+  background-color: #475569;
+  color: #ffffff;
+  border-color: #475569;
+}
+
+/* OPTIMIZACIÓN EN PANTALLAS PEQUEÑAS */
+@media (max-width: 768px) {
+  th, td {
+    padding: 10px 12px;
+  }
+}
+
+.table-container table th,
+.table-container table td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* OPCIONAL: Centrar los botones dentro de la columna de Acciones */
+.table-container table td .btn,
+.table-container table td button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+:host ::ng-deep mat-paginator {
+  background-color: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+  font-family: inherit;
+}
+
+:host ::ng-deep .mat-mdc-paginator-container {
+  padding: 8px 16px !important;
+  justify-content: flex-end !important;
+}
+
+.btn-edit {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 8px;
+}
+
+.btn-edit:hover {
+  background-color: #0284c7;
+  transform: translateY(-1px);
+}
+
+/* Contenedor principal rígido */
+.card-table-wrapper {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  overflow: hidden; /* Corta bordes redondeados */
+  margin-top: 20px;
+}
+
+/* Solo la tabla tiene scroll en celulares */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  min-width: 850px; /* Ancho para mantener ordenadas las 8 columnas */
+  border-collapse: collapse;
+}
+
+/* PAGINADOR FIJO EN LA VISTA MÓVIL */
+:host ::ng-deep mat-paginator {
+  background-color: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+:host ::ng-deep .mat-mdc-paginator-container {
+  padding: 8px 12px !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+  :host ::ng-deep .mat-mdc-paginator-container {
+    justify-content: center !important; /* Centra el paginador en la pantalla */
+    gap: 4px !important;
+  }
+
+  /* Oculta el texto "Items per page" para ganar espacio */
+  :host ::ng-deep .mat-mdc-paginator-page-size-label {
+    display: none !important;
+  }
+
+  :host ::ng-deep .mat-mdc-paginator-page-size-select {
+    margin: 0 2px !important;
+    width: 48px !important;
+  }
+
+  :host ::ng-deep .mat-mdc-paginator-range-label {
+    margin: 0 4px !important;
+    font-size: 11px !important;
+  }
+
+  :host ::ng-deep .mat-mdc-icon-button.mat-mdc-button-base {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 2px !important;
+  }
+}
+
+/* ==========================================
+   ESTILOS BASE PARA BOTONES DE ACCIÓN
+   ========================================== */
+/* ==========================================
+   ESTILOS DE BOTONES CON FONDO VISIBLE
+   ========================================== */
+td button {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+/* 1. Botón "Reparación" (Naranja Visible) */
+button.btn-reparacion {
+  background-color: #ffedd5;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+button.btn-reparacion:hover {
+  background-color: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+  transform: translateY(-1px);
+}
+
+/* 2. Botón "Reparado" (Verde Visible) */
+button.btn-reparado {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+button.btn-reparado:hover {
+  background-color: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+  transform: translateY(-1px);
+}
+
+/* 3. Botón "No Reparado" (Rojo Visible) */
+button.btn-no-reparado {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+button.btn-no-reparado:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+  transform: translateY(-1px);
+}
+
+/* 4. Botón "NR-RE" (Gris / Azul Oscuro Visible) */
+button.btn-nr-re {
+  background-color: #e2e8f0;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+button.btn-nr-re:hover {
+  background-color: #475569;
+  color: #ffffff;
+  border-color: #475569;
+  box-shadow: 0 4px 10px rgba(71, 85, 105, 0.3);
+  transform: translateY(-1px);
+}
+

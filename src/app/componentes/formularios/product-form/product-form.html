@@ -1,26 +1,146 @@
-<div mat-dialog-title>
-<h2>{{ isEdit? 'Actualizar Producto': 'Agregar Producto' }}</h2>
+<div mat-dialog-title class="card-header">
+  <div class="header-info">
+    <div class="header-badge-icon">
+      <span class="material-symbols-outlined">inventory_2</span>
+    </div>
+    <div class="header-text">
+      <h2>{{ isEdit? 'Actualizar Producto': 'Agregar Producto' }}</h2>
+      <p>Registra la marca y modelo del celular</p>
+    </div>
+  </div>
 </div>
-<div mat-dialog-content>
+<div mat-dialog-content class="card-body">
+  <form [formGroup]="productForm" class="client-form">
+    <!-- Marca -->
+    <div
+      class="form-group"
+      [class.has-error]="productForm.get('marca')?.invalid && productForm.get('marca')?.value"
+    >
+      <label class="form-label" for="nombre">
+        Marca: <span class="required-star">*</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="material-symbols-outlined input-icon"
+          >branding_watermark</span
+        >
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          class="form-control"
+          placeholder="Ej: Samsung, Apple, Xiaomi, Motorola"
+          autocomplete="given-name"
+          required
+          formControlName="marca"
+        />
+      </div>
+      @if (productForm.get('marca')?.touched &&
+      productForm.get('marca')?.invalid) {
+        @if(productForm.get('marca')?.hasError('required')){
+        <div class="error-messages">
+          <span class="error-text">
+            <span class="material-symbols-outlined error-icon">error</span>
+            La marca del dispositivo es obligatorio.
+          </span>
+        </div>
+        }
+        @if(productForm.get('marca')?.hasError('minlength')){
+        <div class="error-messages">
+          <span class="error-text">
+            <span class="material-symbols-outlined error-icon">error</span>
+            Debe ingresar al menos 2 caracteres.
+          </span>
+        </div>
+        }
+        @if(productForm.get('marca')?.hasError('maxlength')){
+        <div class="error-messages">
+          <span class="error-text">
+            <span class="material-symbols-outlined error-icon">error</span>
+            El madelo no puede exceder los 30 caracteres.
+          </span>
+        </div>
+        }
+        @if(productForm.get('marca')?.hasError('pattern')){
+        <div class="error-messages">
+          <span class="error-text">
+            <span class="material-symbols-outlined error-icon">error</span>
+            Solo se permiten letras, números, espacios, puntos y guiones.
+          </span>
+        </div>
+        }
+      }
+    </div>
 
-    <form [formGroup]="productForm" class="product-form">
-        <div class="form-group">
-            <label for="" >Marca: </label>
-            <input type="text" formControlName="marca">
+    <!-- Modelo -->
+    <div
+      class="form-group"
+      [class.has-error]="productForm.get('modelo')?.invalid && productForm.get('modelo')?.value"
+    >
+      <label class="form-label" for="apellidos">
+        Modelo: <span class="required-star">*</span>
+      </label>
+      <div class="input-wrapper">
+        <span class="material-symbols-outlined input-icon">smartphone</span>
+        <input
+          type="text"
+          id="apellidos"
+          name="apellidos"
+          class="form-control"
+          placeholder="Ej: Galaxy S23 Ultra, Note 14 Pro"
+          autocomplete="family-name"
+          required
+          formControlName="modelo"
+        />
+      </div>
+      @if (productForm.get('modelo')?.touched &&
+      productForm.get('modelo')?.invalid) {
+        @if(productForm.get('modelo')?.hasError('required')){
+        <div class="error-messages">
+          <span class="error-text">
+            <span class="material-symbols-outlined error-icon">error</span>
+            El modelo del dispositivo es obligatorio.
+          </span>
         </div>
-        <div class="form-group">
-            <label for="" >Modelo: </label>
-            <input type="text" formControlName="modelo">
-            <!--
-            @if(isEdit){
-                <input type="text" readonly formControlName="modelo">
-            } @else {
-                <input type="text" formControlName="modelo">
-            }
-                -->
+        }
+        @if(productForm.get('modelo')?.hasError('minlength')){
+        <div class="error-messages">
+          <span class="error-text">
+            <span class="material-symbols-outlined error-icon">error</span>
+            Debe ingresar al menos 2 caracteres.
+          </span>
         </div>
-    </form>
+        }
+        @if(productForm.get('modelo')?.hasError('maxlength')){
+        <div class="error-messages">
+          <span class="error-text">
+            <span class="material-symbols-outlined error-icon">error</span>
+            El madelo no puede exceder los 30 caracteres.
+          </span>
+        </div>
+        }
+        @if(productForm.get('modelo')?.hasError('pattern')){
+        <div class="error-messages">
+          <span class="error-text">
+            <span class="material-symbols-outlined error-icon">error</span>
+            Solo se permiten letras, números, espacios, puntos y guiones.
+          </span>
+        </div>
+        }
+      }
+    </div>
+  </form>
 </div>
-<div mat-dialog-actions>
-    <button (click)="addProduct()" matDialogClose="" [disabled]="productForm.invalid">Agregar Producto</button>
+<div mat-dialog-actions class="card-footer">
+  <button (click)="closeForm()" type="button" class="btn-secondary">
+    Cancelar
+  </button>
+  <button
+    (click)="addProduct()"
+    mat-dialog-close=""
+    [disabled]="productForm.invalid"
+    class="btn-primary"
+  >
+    <span class="material-symbols-outlined">add_circle</span>
+    Agregar Producto
+  </button>
 </div>

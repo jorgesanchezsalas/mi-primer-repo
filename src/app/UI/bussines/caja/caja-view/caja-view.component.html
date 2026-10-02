@@ -46,7 +46,7 @@
                 </div>
             </div>
             
-            <app-caja-table [signalContadores]="conteoEquipos"></app-caja-table>
+            <app-caja-table (cajaMetricasChange)="actualizarMetricasCaja($event)"></app-caja-table>
         </main>
     </div>
 </body>

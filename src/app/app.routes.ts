@@ -1,65 +1,93 @@
 import { Routes } from '@angular/router';
-
-import { Cliente } from './UI/pages/cliente/cliente';
-import { HomeComponent } from './UI/pages/home/home.component';
 import { AdminOutletComponent } from './UI/admin/admin-outlet/admin-outlet.component';
-import { secretariaGuard } from './UI/core/guards/secretaria.guard';
-import { adminGuard } from './UI/core/guards/admin-guard';
-import { tecnicoGuard } from './UI/core/guards/tecnico.guard';
 import { rolesGuard } from './UI/core/guards/roles.guard';
-//import { adminGuard } from './UI/core/guards/admin-guard';
-//import { tecnicoGuard } from './UI/core/guards/tecnico.guard';
+import { authGuard } from './UI/core/guards/auth.guard';
+import { publicGuard } from './UI/core/guards/public.guard';
 
 export const routes: Routes = [
-    {
+  {
+    path: '',
+    title: 'Panel Principal - TuCell',
+    loadComponent: () =>
+      import('./UI/layout/dashboard/dashboard.component').then(
+        (c) => c.DashboardComponent,
+      ),
+    canActivate: [authGuard],
+    data: { cargosPermitidos: ['Secretaria', 'Admin', 'Tecnico'] },
+    //Rutas hijas donde tendran acceso a su respectiva vista de acuerdo a su cargo
+    children: [
+      {
         path: '',
-        loadComponent: ()=>import('./UI/pages/home/home.component').then(c=>c.HomeComponent)
-    },
-    {
-        path: 'register',
-        loadComponent: ()=>import('./UI/pages/register/register.component').then(c=>c.RegisterComponent)
-    },
-    {
+        title: 'Inicio - TuCell',
+        loadComponent: () =>
+          import('./UI/pages/home/home.component').then((c) => c.HomeComponent),
+      },
+      {
         path: 'clientes',
-       loadComponent: ()=>import('./UI/pages/cliente/cliente').then(c=>c.Cliente),
-       canActivate:[rolesGuard],
-       data: {cargo:'Secretaria'}
-    },
-    {
+        title: 'Clientes - TuCell',
+        loadComponent: () =>
+          import('./UI/pages/cliente/cliente').then((c) => c.Cliente),
+        canActivate: [rolesGuard],
+        data: { cargo: 'Secretaria' },
+      },
+      {
         path: 'productos',
-       loadComponent: ()=>import('./UI/pages/producto/producto').then(c=>c.Producto),
-       canActivate:[rolesGuard],
-       data: {cargo:'Secretaria'}       
-    },
-    {
+        title: 'Productos - TuCell',
+        loadComponent: () =>
+          import('./UI/pages/producto/producto').then((c) => c.Producto),
+        canActivate: [rolesGuard],
+        data: { cargo: 'Secretaria' },
+      },
+      {
         path: 'caja',
-        loadComponent: ()=>import('./UI/pages/caja-page/caja-page.component').then(c=>c.CajaPageComponent)
-    },/*
-    {
-        path: 'tecnicos',
-       loadComponent: ()=>import('./UI/pages/technical/technical.component').then(c=>c.TechnicalComponent),
-       canActivate:[rolesGuard],
-       data: {cargo:'Tecnico'}
-       
-    },*/
-    {
-        path: 'cotizaciones', 
-        loadComponent: ()=>import('./UI/pages/quotation/quotation.component').then(c=>c.QuotationComponent),
-        canActivate:[rolesGuard],
-        data: {cargo:'Secretaria'}
-        //data: { rolesPermitidos: ['admin', 'Secretaria'] }
-    },
-    {
+        title: 'Caja - TuCell',
+        loadComponent: () =>
+          import('./UI/pages/caja-page/caja-page.component').then(
+            (c) => c.CajaPageComponent,
+          ),
+      },
+      {
+        path: 'cotizaciones',
+        title: 'Cotizaciones - TuCell',
+        loadComponent: () =>
+          import('./UI/pages/quotation/quotation.component').then(
+            (c) => c.QuotationComponent,
+          ),
+        canActivate: [rolesGuard],
+        data: { cargo: 'Secretaria' },
+      },
+      {
         path: 'trabajos',
-       loadComponent: ()=>import('./UI/pages/trabajos-page/trabajos-page.component').then(c=>c.TrabajosPageComponent),
-       canActivate:[rolesGuard],
-       data: {cargo:'Tecnico'}
-    },
-    {
+        title: 'Trabajos - TuCell',
+        loadComponent: () =>
+          import('./UI/pages/trabajos-page/trabajos-page.component').then(
+            (c) => c.TrabajosPageComponent,
+          ),
+        canActivate: [rolesGuard],
+        data: { cargo: 'Tecnico' },
+      },
+      {
         path: 'admin',
+        title: 'Administración - TuCell',
         component: AdminOutletComponent,
-        loadChildren: ()=>import('./UI/admin/admin-routes').then(r=>r.adminRoutes),
-        canActivate:[rolesGuard],
-        data: {cargo:'Admin'}
-    }
+        loadChildren: () =>
+          import('./UI/admin/admin-routes').then((r) => r.adminRoutes),
+        canActivate: [rolesGuard],
+        data: { cargo: 'Admin' },
+      },
+      
+    ],
+  },
+  {
+    path: 'login',
+    title: 'Iniciar Sesión - TuCell',
+    loadComponent: () =>
+      import('./UI/pages/login/login.component').then((c) => c.LoginComponent),
+    canActivate: [publicGuard],
+  },
+  {
+    path: '**',
+    redirectTo: 'login',
+    pathMatch: 'full',
+  },
 ];

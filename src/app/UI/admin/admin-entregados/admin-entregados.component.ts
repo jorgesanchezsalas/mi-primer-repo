@@ -1,23 +1,17 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
-import { DatosRecepcionService } from '../../services/datos-recepcion.service';
-import { ESTADOS, RecepcionModel } from '../../../../domain/models/recepcion.model';
+import { ESTADOS } from '../../../../domain/models/recepcion.model';
 import { RecepcionUseCase } from '../../../../domain/usecases/recepcion-use-case';
 import { EntregadosModel } from '../../../../domain/models/entregados.model';
-import { debounceTime, distinctUntilChanged, filter, Subject, Subscription, take, takeUntil } from 'rxjs';
+import { filter, Subject, Subscription, take, takeUntil } from 'rxjs';
 import moment from 'moment';
-import {
-  FormControl,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-} from '@angular/forms';
-import { ReadDocumentService } from '../../services/read-document.service';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UserModel } from '../../../../domain/models/user.model';
 import { AuthService } from '../../services/auth.service';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatPaginator } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-admin-entregados',
@@ -30,45 +24,29 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
     MatFormFieldModule,
     MatInputModule,
     MatTableModule,
-  ],
+    MatPaginator
+],
   templateUrl: './admin-entregados.component.html',
   styleUrl: './admin-entregados.component.scss',
 })
 export class AdminEntregadosComponent implements OnInit, OnDestroy {
-  //recepcion: EntregadosModel[] = [];
+  private _authService = inject(AuthService);
+  private destroy$ = new Subject<void>();
   entregadoDia: EntregadosModel[] = [];
   entregadosMes: EntregadosModel[] = [];
- // Se queda fija con el valor de HOY
-
   subscriptionGetAllEntregados = Subscription.EMPTY;
   subscriptionGetEntregados = Subscription.EMPTY;
   subcriptionForm = Subscription.EMPTY
-  //private _readDocumentService = inject(ReadDocumentService)
-  private _authService = inject(AuthService);
-  private destroy$ = new Subject<void>();
   userTaller: UserModel | null = null;
 
-  /*
-  fechaInicio = moment().startOf('day').toDate().getTime()
-  fechaFin = moment().endOf('day').toDate().getTime()
-  
-    entregados: EntregadosModel[] = [] 
-  
-    formDate = new FormGroup({
-      fechaInicio: new FormControl(),
-      fechaFin: new FormControl()
-    })
-  */
-
-  // --- DATOS DEL DÍA (SIEMPRE EN TIEMPO REAL) ---
+  // Datos del día en tiempo real
   totalEquiposDia: number = 0;
   gananciaDiaActual: number = 0;
 
-  // --- DATOS DEL RANGO (DINÁMICOS POR FILTRO) ---
+  // datos de rango para filtro
   totalEquiposRango: number = 0;
   gananciaRangoFiltrado: number = 0;
-  //fechaInicio = moment().startOf('day').toDate().getTime();
-  //fechaFin = moment().endOf('day').toDate().getTime();
+
   fechaInicio!: number
   fechaFin!: number
 
@@ -79,7 +57,7 @@ export class AdminEntregadosComponent implements OnInit, OnDestroy {
 
 
   displayedColumns: string[] = [
-    'Nro',
+    
     'fechaEntrega',
     'fechaRecepcion',
     'cliente',
@@ -87,8 +65,11 @@ export class AdminEntregadosComponent implements OnInit, OnDestroy {
     'falla',
     'tecnicoAsignado',
     'observaciones',
+    'observacionTecnica',
     'estado',
     'entrego',
+    'costoRepuesto',
+    'manoObra',
     'precio',
   ];
   dataSource = new MatTableDataSource();
@@ -96,11 +77,9 @@ private rangoSubscription?: Subscription;
   constructor(private _recepcionUseCase: RecepcionUseCase) {}
 
   ngOnInit(): void {
-    //this.getAll()
-    //this.getAuth()
     this._authService.usuario
       .pipe(
-        filter((usuario) => usuario !== null),
+        filter((usuario): usuario is UserModel => !!usuario),
         take(1),
       )
       .subscribe((usuario) => {
@@ -112,12 +91,8 @@ private rangoSubscription?: Subscription;
 
         this.configurarFiltroFechasReactivo()
         this.obtenerDatosTablaPorRango()
-        //this.getAllEntreEntregados()
         this.configurarFiltroPersonalizado()
       });
-    //this.getAllEntreEntregados();
-    
-    //this.getTotalDia()
   }
 
   ngOnDestroy(): void {
@@ -130,14 +105,6 @@ private rangoSubscription?: Subscription;
     this.rangoSubscription.unsubscribe();
   }
   }
-  /*
-  getAuth(){
-    this._readDocumentService.getUsuarioTaller().subscribe(res=>{
-      this.userTaller = res
-      this.getAll()
-    })
-  }
-*/
 
 escucharDatosDiaHoy() {
     if (!this.userTaller) return;
@@ -149,7 +116,7 @@ escucharDatosDiaHoy() {
       .getAllEntregadosEntreFecha(this.userTaller.taller, inicioHoy, finHoy)
       .pipe(takeUntil(this.destroy$)) // Permanece vivo hasta cerrar la pantalla
       .subscribe((res) => {
-        // Al usar el stream constante, Firebase nos avisará cada cambio en "Hoy"
+
         const ingresosCaja = res.reduce((total, item)=>total + (Number(item.precio) || 0),0)
 
         const perdidasPorRepuesto = res.reduce((total,item)=>total + (Number(item.salidaRepuesto)|| 0),0)
@@ -167,10 +134,7 @@ escucharDatosDiaHoy() {
       });
   }
 
-  /**
-   * ESCUCHA 2: Se encarga de la tabla y los contadores del rango seleccionado.
-   * Se dispara cada vez que el rango de fechas cambia.
-   */
+
   obtenerDatosTablaPorRango() {
     if (!this.userTaller) return;
 
@@ -197,7 +161,6 @@ escucharDatosDiaHoy() {
           return total
         },0)
 
-        // Calculamos los totales específicos de este rango
         this.totalEquiposRango = res.length;
         this.gananciaRangoFiltrado = ingresosCaja - perdidasPorRepuesto - costoRepuestosExitosos;
 
@@ -205,9 +168,6 @@ escucharDatosDiaHoy() {
       });
   }
 
-  /**
-   * Valida que el filtro solo reaccione cuando ambas fechas estén seleccionadas
-   */
   configurarFiltroFechasReactivo() {
     this.formDateStar.valueChanges
       .pipe(
@@ -217,8 +177,6 @@ escucharDatosDiaHoy() {
       .subscribe(({ fechaInicio, fechaFin }) => {
         this.fechaInicio = moment(fechaInicio).startOf('day').valueOf();
         this.fechaFin = moment(fechaFin).endOf('day').valueOf();
-
-        // Actualizamos la consulta del rango (la del día no se entera de esto)
         this.obtenerDatosTablaPorRango();
       });
   }
@@ -248,19 +206,20 @@ escucharDatosDiaHoy() {
       const celular = (data.cliente.celular || '').toLowerCase();
       const falla = (data.falla || '').toLowerCase();
 
-      // Control seguro en caso de que 'product' venga null de Firebase
       const modelo = (data.celular.modelo || '').toLowerCase();
-
-      // Agregamos Observaiones 
+ 
       const observaciones = (data.observaciones || '').toLowerCase()
 
-      // Agregamos por el Estado
+      const observacionTecnica = (data.observacioTecnica || '').toLowerCase()
+
       const estado = (data.estado || '').toLowerCase()
 
-      // Agregamos el Precio convertido a string
+      const costoRepuesto = data.costoRepuesto ? data.costoRepuesto.toString() : '';
+
+      const manoObra = data.manoObra ? data.manoObra.toString() : '';
+
       const precio = data.precio ? data.precio.toString() : '';
 
-      // Agregamos la Fecha convertida a texto legible
       let fechaFormateada = '';
       if (data.fecha) {
         fechaFormateada = new Date(data.fecha)
@@ -272,23 +231,14 @@ escucharDatosDiaHoy() {
           .toLowerCase();
       }
 
-      const dataStr = `${nombreCompleto} ${carnet} ${celular} ${falla} ${modelo} ${observaciones} ${estado} ${precio} ${fechaFormateada}`;
+      const dataStr = `${nombreCompleto} ${carnet} ${celular} ${falla} ${modelo} ${observaciones} ${observacionTecnica} ${estado} ${costoRepuesto} ${manoObra} ${precio} ${fechaFormateada}`;
       return dataStr.includes(filter);
     };
   }
 
 
 
-  getFecha() {/*
-    this.formDate.valueChanges.subscribe((res) => {
-      console.log(res);
-      this.fechaInicio = moment(res.fechaInicio)
-        .startOf('days')
-        .toDate()
-        .getTime();
-      this.fechaFin = moment(res.fechaFin).endOf('days').toDate().getTime();
-      this.getAllEntreEntregdos();
-    });*/
+  getFecha() {
     this.subcriptionForm = this.formDateStar.valueChanges.subscribe((res) => {
           if (res.fechaInicio && res.fechaFin) {
             this.fechaInicio = moment(res.fechaInicio)
@@ -304,10 +254,7 @@ escucharDatosDiaHoy() {
               moment(this.fechaFin).format('DD/MM/YYYY'),
             );
             this.getAllEntreEntregados();
-          } /*
-          this.fechaInicio = moment(res.fechaInicio).startOf('day').toDate().getTime()
-          this.fechaFin = moment(res.fechaFin).endOf('day').toDate().getTime()
-          this.getAllByFecha()*/
+          } 
         });
   }
 
@@ -319,24 +266,7 @@ escucharDatosDiaHoy() {
           //this.recepcion = res;
         });
   }
-/*
-  getAllEntreEntregados() {
-    if (this.userTaller){
-      this.dataSource.data=[]
-      this.subscriptionGetEntregados = this._recepcionUseCase
-        .getAllEntregadosEntreFecha(
-          this.userTaller.taller,
-          this.fechaInicio,
-          this.fechaFin,
-        )
-        .subscribe((res) => {
-         // this.recepcion = res;
-          console.log('respu',res)
-          this.dataSource.data = res
-        });
-    }
-  }
-*/
+
   getGananciaDay(){
     if(this.userTaller){
       const fechaInicio = moment().startOf('day').toDate().getTime();
@@ -361,22 +291,4 @@ escucharDatosDiaHoy() {
     }
   }
 
-/*
-  getTotal() {
-    return this.recepcion.reduce((s, i) => {
-      return s + Number(i.manoObra);
-    }, 0);
-  }
-*//*
-  getTotalDia() {
-    return this.entregadoDia.reduce((s, i) => {
-      return s + Number(i.manoObra);
-    }, 0);
-  }
-
-  getTotalMes() {
-    return this.entregadosMes.reduce((s, i) => {
-      return s + Number(i.manoObra);
-    }, 0);
-  }*/
 }

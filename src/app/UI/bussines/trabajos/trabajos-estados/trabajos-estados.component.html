@@ -9,49 +9,40 @@
   </head>
   <body>
     <div class="stats-grid">
-      <div class="card" (click)="getAllPendiente()">
-        <span class="material-symbols-outlined card-bg-icon" style="color:#ea580c"
-          >hourglass_empty</span
-        >
-        <span class="badge-stat badge-pending">Pendientes</span>
-        <div class="stat-value">
-          <span class="stat-number">{{pendientes}}</span>
-          <span class="stat-trend">Hoy</span>
-        </div>
-        <p class="stat-label">Órdenes en espera</p>
-      </div>
-      <div class="card" (click)="getAllReparacion()">
-        <span class="material-symbols-outlined card-bg-icon" style="color: #006b27;">check_circle</span>
-        <span class="badge-stat badge-repaired">Reparacion</span>
-        <div class="stat-value">
-          <span class="stat-number">{{reparacion}}</span>
-          <span class="stat-trend">El día de hoy</span>
-        </div>
-        <p class="stat-label">Listos para entrega al cliente</p>
-      </div>
-      <div class="card" (click)="getAllReparado()">
-        <span class="material-symbols-outlined card-bg-icon" style="color: #006b27;">check_circle</span>
-        <span class="badge-stat badge-repaired">Reparados</span>
-        <div class="stat-value">
-          <span class="stat-number">{{reparados}}</span>
-          <span class="stat-trend">El día de hoy</span>
-        </div>
-        <p class="stat-label">Listos para entrega al cliente</p>
-      </div>
-      <div class="card" (click)="getAllNoReparado()">
-        <span class="material-symbols-outlined card-bg-icon" style="color: #ba1a1a">cancel</span>
-        <span class="badge-stat badge-error">No Reparados</span>
-        <div class="stat-value">
-          <span class="stat-number">{{noReparados}}</span>
-          <span class="stat-trend">Sin solución</span>
-        </div>
-        <p class="stat-label">Equipos No Rearados</p>
-      </div>
+      <div class="stat-card" [class.active]="filtroActivo === 'pendiente'" (click)="getAllPendiente()">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #0058bc">hourglass_empty</span>
+                        PENDIENTES
+                    </div>
+                    <div class="stat-value">{{pendientes}}</div>
+                    <div class="stat-trend trend-up">Ordenes en espera</div>
+                </div>
+                <div class="stat-card" [class.active]="filtroActivo === 'reparacion'" (click)="getAllReparacion()">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #0058bc">hardware</span>
+                        REPARACION
+                    </div>
+                    <div class="stat-value">{{reparacion}}</div>
+                    <div class="stat-trend trend-neutral">En proceso</div>
+                </div>
+                <div class="stat-card" [class.active]="filtroActivo === 'reparado'" (click)="getAllReparado()">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #0058bc">check_circle</span>
+                        REPARADOS
+                    </div>
+                    <div class="stat-value">{{reparados}}</div>
+                    <div class="stat-trend trend-up">Listos para entrega al cliente</div>
+                </div>
+                <div class="stat-card" [class.active]="filtroActivo === 'noReparado'" (click)="getAllNoReparado()">
+                    <div class="stat-header">
+                        <span class="material-symbols-outlined" style="color: #0058bc">cancel</span>
+                        NO REPARADOS
+                    </div>
+                    <div class="stat-value">{{noReparados}}</div>
+                    <div class="stat-trend trend-neutral">Listos para entrega al cliente</div>
+                </div>
+      
     </div>
   </body>
 </html>
-<!--<div class="container">
-    <button class="box1" (click)="getAllPendiente()"><p>{{pendientes}}</p></button>
-    <button class="box2" (click)="getAllNoReparado()"><p>{{noReparados}}</p></button>
-    <button class="box3" (click)="getAllReparado()"><p>{{reparados}}</p></button>
-</div>-->
+

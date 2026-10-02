@@ -1,4 +1,5 @@
 export interface ClientModel{
+    id?: string,
     carnet: string,
     nombre: string,
     apellidos: string,

@@ -1,32 +1,146 @@
 
-<div mat-dialog-title>
-<h2>Agregar Cotización</h2>
-</div>
-<div mat-dialog-content >
-    <app-search-cliente></app-search-cliente>
-    <app-search-producto></app-search-producto>
-    <form [formGroup]="cotizacionForm" class="client-form">
-        <div class="form-group">
-            <label for="">Falla</label>
-            <input type="text" formControlName="falla">
+<div mat-dialog-title class="card-header">
+      <div class="header-info">
+        <div class="header-badge-icon">
+          <span class="material-symbols-outlined">request_quote</span>
         </div>
+        <div class="header-text">
+          <h2>Agregar Cotización</h2>
+          <p>Presupuesto de servicio técnico, repuestos y mano de obra</p>
+        </div>
+      </div>
+</div>
+<div mat-dialog-content>
+    <form action="" [formGroup]="cotizacionForm">
+        <app-search-cliente/>
+@if (cliente?.nombre) {
+  <div class="selected-entity-card">
+    <span class="material-symbols-outlined entity-icon">check_circle</span>
+    <div class="entity-info">
+      <span class="entity-label">Cliente Seleccionado</span>
+      <p class="entity-value">{{cliente?.nombre}} {{cliente?.apellidos}} </p>
+    </div>
+  </div>
+} @else {
+  <div class="error-messages2">
+            <span class="error-text2">
+              <span class="material-symbols-outlined error-icon">error</span>
+              Cliente no encontrado
+            </span>
+          </div>
+}
+
+<app-search-producto/>
+@if (producto?.modelo) {
+  <div class="selected-entity-card">
+    <span class="material-symbols-outlined entity-icon">devices</span>
+    <div class="entity-info">
+      <span class="entity-label">Producto Seleccionado</span>
+      <p class="entity-value">{{producto?.marca}} {{producto?.modelo}}</p>
+    </div>
+  </div>
+} @else {
+  <div class="error-messages2">
+            <span class="error-text2">
+              <span class="material-symbols-outlined error-icon">error</span>
+              Modelo de celular no encontrado
+            </span>
+          </div>
+}
+            <div class="form-group">
+        <label class="form-label" for="falla">
+          Falla: <span class="required-star">*</span>
+        </label>
+        <div class="input-wrapper">
+          <span class="material-symbols-outlined input-icon">build_circle</span>
+          <input 
+            type="text" 
+            id="falla" 
+            class="form-control"
+            formControlName="falla" 
+            placeholder="Ej: Pantalla rota / No enciende / Módulo táctil dañado" 
+            autocomplete="off">
+        </div>
+        <span class="input-hint">Diagnóstico preliminar o problema reportado por el cliente</span>
+      </div>
+
+      <!-- REPUESTO -->
+      <div class="form-group">
+        <label class="form-label" for="repuesto">
+          Repuesto: <span class="required-star">*</span>
+        </label>
+        <div class="input-wrapper">
+          <span class="material-symbols-outlined input-icon">swap_driving_apps</span>
+          <input 
+            type="text" 
+            id="repuesto" 
+            class="form-control"
+            formControlName="repuesto" 
+            placeholder="Ej: Módulo pantalla OLED original + Marco" 
+            autocomplete="off">
+        </div>
+        <span class="input-hint">Pieza o componente requerido para la reparación</span>
+      </div>
+
+      <!-- Costos -->
+      <div class="costs-row">
+        <!-- COSTO REPUESTO -->
         <div class="form-group">
-            <label for="">Repuesto</label>
-            <input type="text" formControlName="repuesto">
+          <label class="form-label" for="costoRepuesto">
+            Costo Repuesto: <span class="required-star">*</span>
+          </label>
+          <div class="input-wrapper">
+            <span class="material-symbols-outlined input-icon">attach_money</span>
+            <input 
+              type="number" 
+              id="costoRepuesto"
+              formControlName="costoRepuesto"
+              class="form-control input-has-currency" 
+              placeholder="0.00" 
+              min="0"
+              step="0.5"
+              oninput="recalcularTotal()">
+            <span class="currency-tag">Bs</span>
+          </div>
+          <span class="input-hint">Precio unitario del repuesto</span>
         </div>
 
+        <!-- MANO DE OBRA -->
         <div class="form-group">
-            <label for="">Costo Repuesto</label>
-            <input type="number" formControlName="costoRepuesto">
+          <label class="form-label" for="manoObra">
+            Mano de Obra: <span class="required-star">*</span>
+          </label>
+          <div class="input-wrapper">
+            <span class="material-symbols-outlined input-icon">engineering</span>
+            <input 
+              type="number" 
+              id="manoObra" 
+              formControlName="manoObra"
+              class="form-control input-has-currency" 
+              placeholder="0.00" 
+              min="0"
+              step="0.5"
+              oninput="recalcularTotal()">
+            <span class="currency-tag">Bs</span>
+          </div>
+          <span class="input-hint">Monto de honorarios de trabajo</span>
         </div>
-        <div class="form-group">
-            <label for="">Mano de Obra</label>
-            <input type="number" formControlName="manoObra">
+      </div>
+
+      <div class="total-summary-card">
+        <div class="total-label">
+          <span class="total-label-text">Total Presupuestado</span>
+          <span class="total-label-desc" id="totalDesc">Requiere costos de repuesto y mano de obra</span>
         </div>
+        <div class="total-amount" id="totalDisplay"> {{totalCotizacion}} Bs</div>
+      </div>
     </form>
-    
-<div mat-dialog-actions>
-
-    <button (click)="addCotizacion()" matDialogClose=""  [disabled]="cotizacionForm.invalid">Cotizar</button>
-    
 </div>
+    <div mat-dialog-actions class="card-footer">
+      <button (click)="closeForm()" type="submit" class="btn-secondary">Cancelar</button>
+      <button (click)="addCotizacion()" mat-dialog-close="" [disabled]="cotizacionForm.invalid" class="btn-primary" type="submit">
+        <span class="material-symbols-outlined">receipt_long</span>
+        Cotizar
+      </button>
+    </div>
+

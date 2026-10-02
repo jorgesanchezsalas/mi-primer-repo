@@ -1,6 +1,5 @@
 import { Observable } from "rxjs";
 import { RecepcionModel } from "../models/recepcion.model";
-import { EntregaModel } from "../models/entrega.model";
 import { EntregadosModel } from "../models/entregados.model";
 
 

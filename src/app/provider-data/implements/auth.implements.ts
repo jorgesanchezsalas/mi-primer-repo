@@ -1,8 +1,8 @@
-import { inject, Injectable } from "@angular/core";
+import { Injectable } from "@angular/core";
 import { AuthRepository } from "../../../domain/repositories/auth.repository";
 import { BehaviorSubject, Observable } from "rxjs";
 import { AuthModel } from "../../../domain/models/auth.model";
-import { collection, doc, Firestore, onSnapshot } from "@angular/fire/firestore";
+import { doc, Firestore, onSnapshot } from "@angular/fire/firestore";
 import { Auth, User } from "@angular/fire/auth";
 
 @Injectable({
@@ -37,10 +37,9 @@ export class AuthImplementation extends AuthRepository{
 
         },
         (error) => {
-        // --- AQUÍ SE CAPTURA EL ERROR DE PERMISOS ---
+        // Error de permiso
         if (error.code === 'permission-denied') {
           console.error('Error: No tienes permisos para acceder a esta colección.', error.message);
-          // Opcional: Mostrar mensaje al usuario (ej. con toastr o snackbar)
         } else {
           console.error('Error en snapshot:', error);
         }

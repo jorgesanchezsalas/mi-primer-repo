@@ -11,6 +11,7 @@ import { ESTADOS, RecepcionModel } from '../../../../../domain/models/recepcion.
 import { EntregadosModel } from '../../../../../domain/models/entregados.model';
 import { UserModel } from '../../../../../domain/models/user.model';
 import moment from 'moment';
+import { MatPaginator } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-caja-table',
@@ -19,8 +20,7 @@ import moment from 'moment';
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
-    MatTableModule
-  ],
+    MatTableModule, MatPaginator],
   templateUrl: './caja-table.component.html',
   styleUrl: './caja-table.component.scss'
 })
@@ -29,28 +29,22 @@ export class CajaTableComponent implements OnInit, OnDestroy{
   gananciaDiaActual = 0
   subscriptionGetAll = Subscription.EMPTY 
   private destroy$ = new Subject<void>();
-  signalContadores = input.required<WritableSignal<{reparados: number,noReparados: number, ganaciaDia: number}>>()
-
+  cajaMetricasChange = output<{reparados: number,noReparados: number, ganaciaDia: number}>()
+  private contadoresLocales = {
+    reparados: 0,
+    noReparados: 0,
+    gananciaDia: 0
+  };
   constructor(
     private _authService: AuthService,
     private _recepcionUseCase: RecepcionUseCase
   ){}
-  displayedColumns: string[] = [
-      'Nro',
-      'fecha',
-      'cliente',
-      'celular',
-      'falla',
-      'observaciones',
-      'estado',
-      'precio',
-      'entregar',
-    ];
+  displayedColumns: string[] = ['fecha','cliente','celular','falla','observaciones','observacionTecnica','estado','precio','entregar',];
   dataSource = new MatTableDataSource();
 
   ngOnInit(): void {
     this._authService.usuario.pipe(
-      filter((usuario)=>usuario!==null),
+      filter((usuario): usuario is UserModel => !!usuario),
       take(1),
     ).subscribe((usuario)=>{
       this.userTaller = usuario
@@ -62,6 +56,8 @@ export class CajaTableComponent implements OnInit, OnDestroy{
 
   ngOnDestroy(): void {
       this.subscriptionGetAll.unsubscribe()
+      this.destroy$.next();
+    this.destroy$.complete();
   }
 
   getAll(){
@@ -71,15 +67,12 @@ export class CajaTableComponent implements OnInit, OnDestroy{
       this.subscriptionGetAll = this._recepcionUseCase.getAllByEntrega(this.userTaller.taller).subscribe(res=>{
       if(res){
         this.dataSource.data = res
-        const reparados = res.filter(data=>data.estado === ESTADOS.REPARADO).length
-        const noReparados = res.filter(data=>data.estado === ESTADOS.NO_REPARADO).length
+        //const reparados = res.filter(data=>data.estado === ESTADOS.REPARADO).length
+        this.contadoresLocales.reparados = res.filter(data=>data.estado === ESTADOS.REPARADO).length
+        //const noReparados = res.filter(data=>data.estado === ESTADOS.NO_REPARADO).length
+        this.contadoresLocales.noReparados = res.filter(data=>data.estado === ESTADOS.NO_REPARADO).length
         console.log('-->',res)
         this.configurarFiltroPersonalizado()
-        this.signalContadores().set({
-          reparados: reparados,
-          noReparados: noReparados,
-          ganaciaDia: this.gananciaDiaActual
-        })
       }
     })
     }
@@ -93,9 +86,16 @@ export class CajaTableComponent implements OnInit, OnDestroy{
   
       this._recepcionUseCase
         .getAllEntregadosEntreFecha(this.userTaller.taller, inicioHoy, finHoy)
-        .pipe(takeUntil(this.destroy$)) // Permanece vivo hasta cerrar la pantalla
+        .pipe(takeUntil(this.destroy$))
         .subscribe((res) => {
-          // Al usar el stream constante, Firebase nos avisará cada cambio en "Hoy"
+          const reparadosHoy = res.filter(
+          (item) => item.estadoEntrega === ESTADOS.REPARADO
+        ).length;
+
+        const noReparadosHoy = res.filter(
+          (item) => item.estadoEntrega === ESTADOS.NO_REPARADO
+        ).length;
+
           const ingresosCaja = res.reduce((total, item)=>total + (Number(item.precio) || 0),0)
   
           const perdidasPorRepuesto = res.reduce((total,item)=>total + (Number(item.salidaRepuesto)|| 0),0)
@@ -109,11 +109,16 @@ export class CajaTableComponent implements OnInit, OnDestroy{
   
           //this.totalEquiposDia = res.length;
           //this.gananciaDiaActual = res.reduce((total, item) => total + (Number(item.precio) || 0), 0);
-          this.gananciaDiaActual = ingresosCaja - perdidasPorRepuesto - costoRepuestosExitosos
+          //this.gananciaDiaActual = ingresosCaja - perdidasPorRepuesto - costoRepuestosExitosos
+          const gananciaDiaActual = ingresosCaja - perdidasPorRepuesto - costoRepuestosExitosos;
+
+          this.cajaMetricasChange.emit({
+            reparados: reparadosHoy,
+            noReparados: noReparadosHoy,
+            ganaciaDia: gananciaDiaActual
+          })
         });
     }
-
-
 
   entregar(recepcion: RecepcionModel){
       
@@ -150,7 +155,8 @@ export class CajaTableComponent implements OnInit, OnDestroy{
         costoRepuesto: recepcion.costoRepuesto,
         manoObra: recepcion.manoObra,
         salidaRepuesto: salidaRepuesto,
-        precio: recepcion.precio
+        precio: recepcion.precio,
+        observacionTecnica: recepcion.observacionTecnica
       }
         this._recepcionUseCase.addRecepcion(this.userTaller.taller,recepcion)
         this._recepcionUseCase.addRecepcionEntregado(this.userTaller.taller,entregado)
@@ -171,19 +177,19 @@ export class CajaTableComponent implements OnInit, OnDestroy{
       const celular = (data.cliente.celular || '').toLowerCase();
       const falla = (data.falla || '').toLowerCase();
 
-      // Control seguro en caso de que 'product' venga null de Firebase
+      
       const modelo = (data.celular.modelo || '').toLowerCase();
 
-      // Agregamos Observaiones 
+       
       const observaciones = (data.observaciones || '').toLowerCase()
 
-      // Agregamos por el Estado
+      const observacionTecnica = (data.observacionTecnica || '').toLowerCase()
+      
       const estado = (data.estado || '').toLowerCase()
 
-      // Agregamos el Precio convertido a string
+      
       const precio = data.precio ? data.precio.toString() : '';
 
-      // Agregamos la Fecha convertida a texto legible
       let fechaFormateada = '';
       if (data.fecha) {
         fechaFormateada = new Date(data.fecha)
@@ -195,7 +201,7 @@ export class CajaTableComponent implements OnInit, OnDestroy{
           .toLowerCase();
       }
 
-      const dataStr = `${nombreCompleto} ${carnet} ${celular} ${falla} ${modelo} ${observaciones} ${estado} ${precio} ${fechaFormateada}`;
+      const dataStr = `${nombreCompleto} ${carnet} ${celular} ${falla} ${modelo} ${observaciones} ${observacionTecnica} ${estado} ${precio} ${fechaFormateada}`;
       return dataStr.includes(filter);
     };
   }

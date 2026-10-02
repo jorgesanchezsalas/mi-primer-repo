@@ -4,9 +4,9 @@ import { ProductUseCase } from '../../../../../../domain/usecases/product-use-ca
 import { ClientProductService } from '../../../../services/client-product.service';
 import { ProductModel } from '../../../../../../domain/models/product.model';
 import { filter, Subscription, take } from 'rxjs';
-import { ReadDocumentService } from '../../../../services/read-document.service';
 import { UserModel } from '../../../../../../domain/models/user.model';
 import { AuthService } from '../../../../services/auth.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-search-producto',
@@ -20,9 +20,8 @@ import { AuthService } from '../../../../services/auth.service';
 export class SearchProductoComponent implements OnInit, OnDestroy{
   private _productUseCase = inject(ProductUseCase)
   private _client_product_service = inject(ClientProductService)
-  /*private _readDocumentService = inject(ReadDocumentService)
-  userTaller: UserModel|null=null*/
   private _authService = inject(AuthService)
+  private _snackBar = inject(MatSnackBar)
   userTaller: string = ''
   subscriptionSearchProduct = Subscription.EMPTY
   productData:ProductModel|null=null
@@ -36,24 +35,17 @@ export class SearchProductoComponent implements OnInit, OnDestroy{
 
   ngOnInit(): void {
     this._authService.usuario.pipe(
-      filter(usuario => usuario !== null),
+      filter((usuario): usuario is UserModel => !!usuario),
       take(1)).subscribe(usuario=>{
         this.userTaller = usuario.taller
       })
-    //this.getAuth()
+   
   }
 
   ngOnDestroy(): void {
     this.subscriptionSearchProduct.unsubscribe()
   }
-  /*
-  getAuth(){
-    this._readDocumentService.getUsuarioTaller().subscribe(res=>{
-      this.userTaller = res
-
-    })
-  }
-  */
+  
   searchFormProductInit(){
     this.searchFormProduct = this._builder.group({
       producto:['',[Validators.required]]
@@ -66,11 +58,18 @@ export class SearchProductoComponent implements OnInit, OnDestroy{
     .pipe(take(1)).subscribe(res=>{
       if(res){
         this.productData = res
-        console.log('BuscarProducto',res)
         this._client_product_service.product.next(this.productData)
-        alert('Encontrado')
+        this._snackBar.open('Producto encontrado con exito', 'Cerrar', {
+          duration: 3000, 
+          horizontalPosition: 'center', 
+          verticalPosition: 'top',
+        });
       } else {
-        alert('No encontrado')
+        this._snackBar.open('Producto no encontrado', 'Cerrar', {
+          duration: 3000, 
+          horizontalPosition: 'center', 
+          verticalPosition: 'top',
+        });
       }
     })
     }
@@ -79,6 +78,11 @@ export class SearchProductoComponent implements OnInit, OnDestroy{
 
   capitalizarTexto(texto: string): string {
   if (!texto) return '';
-  return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
+  return texto
+    .trim()
+    .toLowerCase()
+    .split(/\s+/) 
+    .map(palabra => palabra.charAt(0).toUpperCase() + palabra.slice(1))
+    .join(' ')
 }
 }

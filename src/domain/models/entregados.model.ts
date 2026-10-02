@@ -19,4 +19,5 @@ export interface EntregadosModel {
     manoObra: number
     salidaRepuesto: number
     precio: number
+    observacionTecnica: string
 }

@@ -2,56 +2,72 @@ import { Injectable, signal } from '@angular/core';
 import { ClientModel } from '../../../domain/models/client.model';
 import { ProductModel } from '../../../domain/models/product.model';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { BehaviorSubject } from 'rxjs';
 import { QuotationModel } from '../../../domain/models/quotation.model';
+import { RecepcionModel } from '../../../domain/models/recepcion.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class QuotationService {
-  private _client = signal<ClientModel|null>(null)
-  private _product = signal<ProductModel|null>(null)
-  datosCotizacion : QuotationModel|null = null
+  private _client = signal<ClientModel | null>(null);
+  private _product = signal<ProductModel | null>(null);
 
-  cotizacionForm!: FormGroup
-  recepcionForm!: FormGroup
-  constructor(
-    private _formBuilder: FormBuilder
-  ) { 
-    this.cotizacionFormInit()
-    this.recepcionFormInit()
+  datosCotizacion: QuotationModel | null = null;
+  datosRecepcion: RecepcionModel | null = null
+  datosReparacion: RecepcionModel | null = null
+  cotizacionForm!: FormGroup;
+  recepcionForm!: FormGroup;
+  reparacionForm!: FormGroup;
+  
+  constructor(private _formBuilder: FormBuilder) {
+    this.cotizacionFormInit();
+    this.recepcionFormInit();
+    this.reparacionFormInit()
   }
 
-  cotizacionFormInit(){
+  cotizacionFormInit() {
     this.cotizacionForm = this._formBuilder.group({
-      falla: ['',[Validators.required]],
-      repuesto: ['',[Validators.required]],
-      costoRepuesto: [0,[Validators.required, Validators.min(10)]],
-      manoObra: [0,[Validators.required, Validators.min(10)]],
-    })
+      falla: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.maxLength(250),
+          Validators.pattern(/^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s\.\,\-\_\/\(\)]+$/),
+        ],
+      ],
+      repuesto: ['', [Validators.maxLength(150),Validators.pattern(/^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s\.\,\-\_\/\(\)]+$/)]],
+      costoRepuesto: [0, [Validators.required, Validators.min(0)]],
+      manoObra: [0, [Validators.required, Validators.min(0)]],
+    });
   }
 
-  recepcionFormInit(){
+  recepcionFormInit() {
     this.recepcionForm = this._formBuilder.group({
-      imei: ['',[Validators.required]],
-      observaciones: ['',[Validators.required]]
-    })
+      imei: ['', [Validators.pattern(/^[0-9]{15}$/)]],
+      observaciones: ['', [Validators.maxLength(500)]],
+    });
   }
 
-  setClient(cliente:ClientModel){
-    this._client.set(cliente)
-
+  reparacionFormInit() {
+    this.reparacionForm = this._formBuilder.group({
+      reparacion: ['', [Validators.required,Validators.maxLength(500)]],
+    });
   }
 
-  getClient(){
-    return this._client
+  setClient(cliente: ClientModel) {
+    this._client.set(cliente);
   }
 
-  setProduct(producto:ProductModel){
-    this._product.set(producto)
+  getClient() {
+    return this._client;
   }
 
-  getProduct(){
-    return this._product
+  setProduct(producto: ProductModel) {
+    this._product.set(producto);
+  }
+
+  getProduct() {
+    return this._product;
   }
 }
