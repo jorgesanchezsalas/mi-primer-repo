@@ -1,16 +1,11 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UserModel } from '../../../../domain/models/user.model';
 import { ReadDocumentService } from '../../services/read-document.service';
 import { User } from '@angular/fire/auth';
 import { AuthService } from '../../services/auth.service';
-import moment from 'moment'
-import { RecepcionUseCase } from '../../../../domain/usecases/recepcion-use-case';
-import { EntregadosModel } from '../../../../domain/models/entregados.model';
-import { MatCommonModule } from '@angular/material/core';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { RegisterViewComponent } from '../../bussines/register/register-view/register-view.component';
+import { ReactiveFormsModule } from '@angular/forms';
+
 
 
 @Component({

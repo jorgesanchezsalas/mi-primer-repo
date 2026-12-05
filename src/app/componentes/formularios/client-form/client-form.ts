@@ -6,8 +6,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { AuthService } from '../../../UI/services/auth.service';
 import { filter, take } from 'rxjs';
-import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-client-form',

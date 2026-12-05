@@ -61,7 +61,7 @@
             placeholder="Ej: Pantalla rota / No enciende / Módulo táctil dañado" 
             autocomplete="off">
         </div>
-        <span class="input-hint">Diagnóstico preliminar o problema reportado por el cliente</span>
+        <span class="input-hint">Diagnóstico o problema reportado por el cliente</span>
       </div>
 
       <!-- REPUESTO -->
@@ -76,10 +76,10 @@
             id="repuesto" 
             class="form-control"
             formControlName="repuesto" 
-            placeholder="Ej: Módulo pantalla OLED original + Marco" 
+            placeholder="Ej: Pantalla OLED original + Marco" 
             autocomplete="off">
         </div>
-        <span class="input-hint">Pieza o componente requerido para la reparación</span>
+        <span class="input-hint">Componente requerido para la reparación</span>
       </div>
 
       <!-- Costos -->
@@ -102,7 +102,7 @@
               oninput="recalcularTotal()">
             <span class="currency-tag">Bs</span>
           </div>
-          <span class="input-hint">Precio unitario del repuesto</span>
+          <span class="input-hint">Precio del repuesto</span>
         </div>
 
         <!-- MANO DE OBRA -->
@@ -123,13 +123,13 @@
               oninput="recalcularTotal()">
             <span class="currency-tag">Bs</span>
           </div>
-          <span class="input-hint">Monto de honorarios de trabajo</span>
+          <span class="input-hint">Precio del trabajo</span>
         </div>
       </div>
 
       <div class="total-summary-card">
         <div class="total-label">
-          <span class="total-label-text">Total Presupuestado</span>
+          <span class="total-label-text">Total</span>
           <span class="total-label-desc" id="totalDesc">Requiere costos de repuesto y mano de obra</span>
         </div>
         <div class="total-amount" id="totalDisplay"> {{totalCotizacion}} Bs</div>

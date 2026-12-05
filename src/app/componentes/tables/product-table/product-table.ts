@@ -13,7 +13,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { DatosService } from '../../../UI/services/datos.service';
 import { MatPaginator } from '@angular/material/paginator';
-import { MatDivider } from '@angular/material/divider';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
@@ -26,7 +25,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatInputModule,
     MatTableModule,
     MatPaginator,
-    MatDivider
 ],
   templateUrl: './product-table.html',
   styleUrl: './product-table.scss',

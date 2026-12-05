@@ -70,7 +70,7 @@ export class RecepcionFormComponent implements OnInit {
             
             Swal.fire({
               title: '¡Ingreso Exitoso',
-              text: `Se ha registrado el equipo a nombre de: ${recepcion.cliente?.nombre} ${recepcion.cliente?.apellidos} `,
+              text: `Se ha registrado el servicio a nombre de: ${recepcion.cliente?.nombre} ${recepcion.cliente?.apellidos} `,
               icon: 'success',
               confirmButtonText: 'Entendido',
               confirmButtonColor: '#0061f2'

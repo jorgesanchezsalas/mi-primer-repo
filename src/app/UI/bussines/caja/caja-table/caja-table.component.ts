@@ -71,7 +71,6 @@ export class CajaTableComponent implements OnInit, OnDestroy{
         this.contadoresLocales.reparados = res.filter(data=>data.estado === ESTADOS.REPARADO).length
         //const noReparados = res.filter(data=>data.estado === ESTADOS.NO_REPARADO).length
         this.contadoresLocales.noReparados = res.filter(data=>data.estado === ESTADOS.NO_REPARADO).length
-        console.log('-->',res)
         this.configurarFiltroPersonalizado()
       }
     })

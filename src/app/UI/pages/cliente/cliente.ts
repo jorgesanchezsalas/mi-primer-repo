@@ -1,11 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, ViewChild } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { ClientForm } from "../../../componentes/formularios/client-form/client-form";
 import { MatDialog } from '@angular/material/dialog';
-import { ClientTable } from "../../../componentes/tables/client-table/client-table";
-import { MatAnchor } from "@angular/material/button";
+
 import { ClientService } from '../../services/client';
 import { ClientViewComponent } from "../../bussines/client/client-view/client-view.component";
 
@@ -15,7 +14,6 @@ import { ClientViewComponent } from "../../bussines/client/client-view/client-vi
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    ClientTable,
     ClientViewComponent
 ],
   templateUrl: './cliente.html',
